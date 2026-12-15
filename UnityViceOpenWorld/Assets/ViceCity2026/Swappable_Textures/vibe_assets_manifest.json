@@ -1,0 +1,2574 @@
+{
+  "pack_name": "Vice City 2026 HD - Complete Mid-Poly Stylized 3D Kit",
+  "version": "1.0.0",
+  "total_models": 110,
+  "category_counts": {
+    "prop": 15,
+    "vehicle_air": 3,
+    "building": 24,
+    "nature": 23,
+    "road": 12,
+    "vehicle_land": 27,
+    "vehicle_sea": 6
+  },
+  "coordinate_conventions": {
+    "unit_scale": "1m = 1 unit",
+    "up_axis": "+Z (Blender/Unreal) / +Y converted cleanly in GLB",
+    "forward_axis": "+Y (vehicles/props), -Y front facade (buildings)",
+    "pivot": "bottom_center_z0",
+    "road_grid_meters": 8.0,
+    "sidewalk_grid_meters": 4.0,
+    "asphalt_surface_z": 0.2,
+    "sidewalk_surface_z": 0.25,
+    "pier_deck_z": 1.22
+  },
+  "models": [
+    {
+      "id": "atm_vending_kiosk_set",
+      "name": "ATM_Vending_Kiosk_Set",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/ATM_Vending_Kiosk_Set/ATM_Vending_Kiosk_Set.fbx",
+        "glb": "models/ATM_Vending_Kiosk_Set/ATM_Vending_Kiosk_Set.glb",
+        "textures_dir": "models/ATM_Vending_Kiosk_Set/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.6,
+        "depth": 1.25,
+        "height": 2.22
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (2.60x1.25x2.22m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "air_police_helicopter_2026",
+      "name": "Air_Police_Helicopter_2026",
+      "category": "vehicle_air",
+      "paths": {
+        "fbx": "models/Air_Police_Helicopter_2026/Air_Police_Helicopter_2026.fbx",
+        "glb": "models/Air_Police_Helicopter_2026/Air_Police_Helicopter_2026.glb",
+        "textures_dir": "models/Air_Police_Helicopter_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 5.869,
+        "depth": 7.685,
+        "height": 2.62
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Main_Rotor",
+        "Tail_Rotor"
+      ],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Airborne or helipad/water landing craft (5.87x7.68x2.62m, forward +Y). Spin Main_Rotor on local Z axis and Tail_Rotor on local X axis."
+    },
+    {
+      "id": "air_vip_luxury_helicopter",
+      "name": "Air_VIP_Luxury_Helicopter",
+      "category": "vehicle_air",
+      "paths": {
+        "fbx": "models/Air_VIP_Luxury_Helicopter/Air_VIP_Luxury_Helicopter.fbx",
+        "glb": "models/Air_VIP_Luxury_Helicopter/Air_VIP_Luxury_Helicopter.glb",
+        "textures_dir": "models/Air_VIP_Luxury_Helicopter/textures"
+      },
+      "dimensions_meters": {
+        "width": 6.13,
+        "depth": 8.054,
+        "height": 2.65
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Main_Rotor",
+        "Tail_Rotor"
+      ],
+      "swappable_textures": [
+        "models/Air_VIP_Luxury_Helicopter/textures/Air_VIP_Luxury_Helicopter_Paint_CoralPink.png",
+        "models/Air_VIP_Luxury_Helicopter/textures/Air_VIP_Luxury_Helicopter_Paint_MidnightBlack.png",
+        "models/Air_VIP_Luxury_Helicopter/textures/Air_VIP_Luxury_Helicopter_Paint_PearlWhite.png",
+        "models/Air_VIP_Luxury_Helicopter/textures/Air_VIP_Luxury_Helicopter_Paint_RoyalPurple.png",
+        "models/Air_VIP_Luxury_Helicopter/textures/Air_VIP_Luxury_Helicopter_Paint_SolarYellow.png",
+        "models/Air_VIP_Luxury_Helicopter/textures/Air_VIP_Luxury_Helicopter_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Airborne or helipad/water landing craft (6.13x8.05x2.65m, forward +Y). Spin Main_Rotor on local Z axis and Tail_Rotor on local X axis."
+    },
+    {
+      "id": "air_vice_seaplane_2026",
+      "name": "Air_Vice_Seaplane_2026",
+      "category": "vehicle_air",
+      "paths": {
+        "fbx": "models/Air_Vice_Seaplane_2026/Air_Vice_Seaplane_2026.fbx",
+        "glb": "models/Air_Vice_Seaplane_2026/Air_Vice_Seaplane_2026.glb",
+        "textures_dir": "models/Air_Vice_Seaplane_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.77,
+        "depth": 6.771,
+        "height": 2.691
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Propeller"
+      ],
+      "swappable_textures": [
+        "models/Air_Vice_Seaplane_2026/textures/Air_Vice_Seaplane_2026_Paint_CoralPink.png",
+        "models/Air_Vice_Seaplane_2026/textures/Air_Vice_Seaplane_2026_Paint_MidnightBlack.png",
+        "models/Air_Vice_Seaplane_2026/textures/Air_Vice_Seaplane_2026_Paint_PearlWhite.png",
+        "models/Air_Vice_Seaplane_2026/textures/Air_Vice_Seaplane_2026_Paint_RoyalPurple.png",
+        "models/Air_Vice_Seaplane_2026/textures/Air_Vice_Seaplane_2026_Paint_SolarYellow.png",
+        "models/Air_Vice_Seaplane_2026/textures/Air_Vice_Seaplane_2026_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Airborne or helipad/water landing craft (8.77x6.77x2.69m, forward +Y). Spin Propeller on local Y axis."
+    },
+    {
+      "id": "apartment_corner_shop_block",
+      "name": "Apartment_Corner_Shop_Block",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Apartment_Corner_Shop_Block/Apartment_Corner_Shop_Block.fbx",
+        "glb": "models/Apartment_Corner_Shop_Block/Apartment_Corner_Shop_Block.glb",
+        "textures_dir": "models/Apartment_Corner_Shop_Block/textures"
+      },
+      "dimensions_meters": {
+        "width": 22.4,
+        "depth": 19.0,
+        "height": 20.245
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (22.4x19.0x20.2m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "beach_bonfire_lounge_pit",
+      "name": "Beach_Bonfire_Lounge_Pit",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Bonfire_Lounge_Pit/Beach_Bonfire_Lounge_Pit.fbx",
+        "glb": "models/Beach_Bonfire_Lounge_Pit/Beach_Bonfire_Lounge_Pit.glb",
+        "textures_dir": "models/Beach_Bonfire_Lounge_Pit/textures"
+      },
+      "dimensions_meters": {
+        "width": 5.432,
+        "depth": 4.704,
+        "height": 1.002
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (5.43x4.70x1.00m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_cabana_vip_lounge",
+      "name": "Beach_Cabana_VIP_Lounge",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Cabana_VIP_Lounge/Beach_Cabana_VIP_Lounge.fbx",
+        "glb": "models/Beach_Cabana_VIP_Lounge/Beach_Cabana_VIP_Lounge.glb",
+        "textures_dir": "models/Beach_Cabana_VIP_Lounge/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.71,
+        "depth": 3.71,
+        "height": 3.48
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (3.71x3.71x3.48m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_flamingo_float_cooler",
+      "name": "Beach_Flamingo_Float_Cooler",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Flamingo_Float_Cooler/Beach_Flamingo_Float_Cooler.fbx",
+        "glb": "models/Beach_Flamingo_Float_Cooler/Beach_Flamingo_Float_Cooler.glb",
+        "textures_dir": "models/Beach_Flamingo_Float_Cooler/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.4,
+        "depth": 1.992,
+        "height": 1.244
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (2.40x1.99x1.24m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_kayak_sup_rack",
+      "name": "Beach_Kayak_SUP_Rack",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Kayak_SUP_Rack/Beach_Kayak_SUP_Rack.fbx",
+        "glb": "models/Beach_Kayak_SUP_Rack/Beach_Kayak_SUP_Rack.glb",
+        "textures_dir": "models/Beach_Kayak_SUP_Rack/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.1,
+        "depth": 1.32,
+        "height": 1.795
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (3.10x1.32x1.79m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_lifebuoy_safety_post",
+      "name": "Beach_Lifebuoy_Safety_Post",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Lifebuoy_Safety_Post/Beach_Lifebuoy_Safety_Post.fbx",
+        "glb": "models/Beach_Lifebuoy_Safety_Post/Beach_Lifebuoy_Safety_Post.glb",
+        "textures_dir": "models/Beach_Lifebuoy_Safety_Post/textures"
+      },
+      "dimensions_meters": {
+        "width": 1.015,
+        "depth": 0.68,
+        "height": 3.275
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (1.01x0.68x3.27m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_lifeguard_tower_2026",
+      "name": "Beach_Lifeguard_Tower_2026",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Lifeguard_Tower_2026/Beach_Lifeguard_Tower_2026.fbx",
+        "glb": "models/Beach_Lifeguard_Tower_2026/Beach_Lifeguard_Tower_2026.glb",
+        "textures_dir": "models/Beach_Lifeguard_Tower_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.805,
+        "depth": 5.357,
+        "height": 5.425
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (3.81x5.36x5.42m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_outdoor_shower_2026",
+      "name": "Beach_Outdoor_Shower_2026",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Outdoor_Shower_2026/Beach_Outdoor_Shower_2026.fbx",
+        "glb": "models/Beach_Outdoor_Shower_2026/Beach_Outdoor_Shower_2026.glb",
+        "textures_dir": "models/Beach_Outdoor_Shower_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 1.6,
+        "depth": 1.4,
+        "height": 2.607
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (1.60x1.40x2.61m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_promenade_tile_8m",
+      "name": "Beach_Promenade_Tile_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Beach_Promenade_Tile_8m/Beach_Promenade_Tile_8m.fbx",
+        "glb": "models/Beach_Promenade_Tile_8m/Beach_Promenade_Tile_8m.glb",
+        "textures_dir": "models/Beach_Promenade_Tile_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.04,
+        "height": 0.85
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m coastal grid along beach edge (-Y faces ocean/sand). Deck top at Z=0.24m."
+    },
+    {
+      "id": "beach_sand_transition_8m",
+      "name": "Beach_Sand_Transition_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Beach_Sand_Transition_8m/Beach_Sand_Transition_8m.fbx",
+        "glb": "models/Beach_Sand_Transition_8m/Beach_Sand_Transition_8m.glb",
+        "textures_dir": "models/Beach_Sand_Transition_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 1.403
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m modular street grid with zero gap (asphalt surface top at Z=0.20m, raised curbs at Z=0.36m)."
+    },
+    {
+      "id": "beach_sandcastle_toys_set",
+      "name": "Beach_Sandcastle_Toys_Set",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Sandcastle_Toys_Set/Beach_Sandcastle_Toys_Set.fbx",
+        "glb": "models/Beach_Sandcastle_Toys_Set/Beach_Sandcastle_Toys_Set.glb",
+        "textures_dir": "models/Beach_Sandcastle_Toys_Set/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.509,
+        "depth": 2.267,
+        "height": 1.505
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (3.51x2.27x1.50m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_sun_lounger_set",
+      "name": "Beach_Sun_Lounger_Set",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Sun_Lounger_Set/Beach_Sun_Lounger_Set.fbx",
+        "glb": "models/Beach_Sun_Lounger_Set/Beach_Sun_Lounger_Set.glb",
+        "textures_dir": "models/Beach_Sun_Lounger_Set/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.275,
+        "depth": 3.328,
+        "height": 2.83
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (3.27x3.33x2.83m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_surfboard_rack_pro",
+      "name": "Beach_Surfboard_Rack_Pro",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Surfboard_Rack_Pro/Beach_Surfboard_Rack_Pro.fbx",
+        "glb": "models/Beach_Surfboard_Rack_Pro/Beach_Surfboard_Rack_Pro.glb",
+        "textures_dir": "models/Beach_Surfboard_Rack_Pro/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.44,
+        "depth": 1.15,
+        "height": 2.2
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (2.44x1.15x2.20m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_tiki_juice_bar",
+      "name": "Beach_Tiki_Juice_Bar",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Tiki_Juice_Bar/Beach_Tiki_Juice_Bar.fbx",
+        "glb": "models/Beach_Tiki_Juice_Bar/Beach_Tiki_Juice_Bar.glb",
+        "textures_dir": "models/Beach_Tiki_Juice_Bar/textures"
+      },
+      "dimensions_meters": {
+        "width": 4.95,
+        "depth": 3.91,
+        "height": 3.959
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (4.95x3.91x3.96m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "beach_volleyball_court_set",
+      "name": "Beach_Volleyball_Court_Set",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Beach_Volleyball_Court_Set/Beach_Volleyball_Court_Set.fbx",
+        "glb": "models/Beach_Volleyball_Court_Set/Beach_Volleyball_Court_Set.glb",
+        "textures_dir": "models/Beach_Volleyball_Court_Set/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.49,
+        "depth": 5.29,
+        "height": 2.595
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Coastal resort asset (8.49x5.29x2.60m). Place on golden sand (Z=0.06..0.15m), promenade (Z=0.24m), or shallow water for floats."
+    },
+    {
+      "id": "billboard_digital_led_vice",
+      "name": "Billboard_Digital_LED_Vice",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Billboard_Digital_LED_Vice/Billboard_Digital_LED_Vice.fbx",
+        "glb": "models/Billboard_Digital_LED_Vice/Billboard_Digital_LED_Vice.glb",
+        "textures_dir": "models/Billboard_Digital_LED_Vice/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.4,
+        "depth": 2.105,
+        "height": 10.089
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (8.40x2.10x10.09m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "biz_beach_nightclub",
+      "name": "Biz_Beach_Nightclub",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Beach_Nightclub/Biz_Beach_Nightclub.fbx",
+        "glb": "models/Biz_Beach_Nightclub/Biz_Beach_Nightclub.glb",
+        "textures_dir": "models/Biz_Beach_Nightclub/textures"
+      },
+      "dimensions_meters": {
+        "width": 21.0,
+        "depth": 19.1,
+        "height": 15.244
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (21.0x19.1x15.2m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "biz_burger_drivethru_2026",
+      "name": "Biz_Burger_DriveThru_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Burger_DriveThru_2026/Biz_Burger_DriveThru_2026.fbx",
+        "glb": "models/Biz_Burger_DriveThru_2026/Biz_Burger_DriveThru_2026.glb",
+        "textures_dir": "models/Biz_Burger_DriveThru_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 18.6,
+        "depth": 16.4,
+        "height": 7.649
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (18.6x16.4x7.6m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "biz_coffee_lounge_2026",
+      "name": "Biz_Coffee_Lounge_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Coffee_Lounge_2026/Biz_Coffee_Lounge_2026.fbx",
+        "glb": "models/Biz_Coffee_Lounge_2026/Biz_Coffee_Lounge_2026.glb",
+        "textures_dir": "models/Biz_Coffee_Lounge_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 16.572,
+        "depth": 15.427,
+        "height": 9.596
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (16.6x15.4x9.6m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "biz_customs_mod_garage",
+      "name": "Biz_Customs_Mod_Garage",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Customs_Mod_Garage/Biz_Customs_Mod_Garage.fbx",
+        "glb": "models/Biz_Customs_Mod_Garage/Biz_Customs_Mod_Garage.glb",
+        "textures_dir": "models/Biz_Customs_Mod_Garage/textures"
+      },
+      "dimensions_meters": {
+        "width": 20.4,
+        "depth": 16.4,
+        "height": 9.0
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (20.4x16.4x9.0m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "biz_fitness_gym_club",
+      "name": "Biz_Fitness_Gym_Club",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Fitness_Gym_Club/Biz_Fitness_Gym_Club.fbx",
+        "glb": "models/Biz_Fitness_Gym_Club/Biz_Fitness_Gym_Club.glb",
+        "textures_dir": "models/Biz_Fitness_Gym_Club/textures"
+      },
+      "dimensions_meters": {
+        "width": 20.4,
+        "depth": 16.4,
+        "height": 12.0
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (20.4x16.4x12.0m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "biz_gas_station_ev",
+      "name": "Biz_Gas_Station_EV",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Gas_Station_EV/Biz_Gas_Station_EV.fbx",
+        "glb": "models/Biz_Gas_Station_EV/Biz_Gas_Station_EV.glb",
+        "textures_dir": "models/Biz_Gas_Station_EV/textures"
+      },
+      "dimensions_meters": {
+        "width": 24.0,
+        "depth": 20.0,
+        "height": 7.35
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (24.0x20.0x7.3m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "biz_neon_cinema_casino",
+      "name": "Biz_Neon_Cinema_Casino",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Neon_Cinema_Casino/Biz_Neon_Cinema_Casino.fbx",
+        "glb": "models/Biz_Neon_Cinema_Casino/Biz_Neon_Cinema_Casino.glb",
+        "textures_dir": "models/Biz_Neon_Cinema_Casino/textures"
+      },
+      "dimensions_meters": {
+        "width": 22.0,
+        "depth": 18.6,
+        "height": 16.475
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (22.0x18.6x16.5m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "biz_supercar_showroom",
+      "name": "Biz_Supercar_Showroom",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Supercar_Showroom/Biz_Supercar_Showroom.fbx",
+        "glb": "models/Biz_Supercar_Showroom/Biz_Supercar_Showroom.glb",
+        "textures_dir": "models/Biz_Supercar_Showroom/textures"
+      },
+      "dimensions_meters": {
+        "width": 20.593,
+        "depth": 17.4,
+        "height": 8.544
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (20.6x17.4x8.5m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "biz_supermarket_24_7",
+      "name": "Biz_Supermarket_24_7",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Biz_Supermarket_24_7/Biz_Supermarket_24_7.fbx",
+        "glb": "models/Biz_Supermarket_24_7/Biz_Supermarket_24_7.glb",
+        "textures_dir": "models/Biz_Supermarket_24_7/textures"
+      },
+      "dimensions_meters": {
+        "width": 22.0,
+        "depth": 17.0,
+        "height": 7.765
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (22.0x17.0x7.8m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "bridge_modern_led_8m",
+      "name": "Bridge_Modern_LED_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Bridge_Modern_LED_8m/Bridge_Modern_LED_8m.fbx",
+        "glb": "models/Bridge_Modern_LED_8m/Bridge_Modern_LED_8m.glb",
+        "textures_dir": "models/Bridge_Modern_LED_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.02,
+        "depth": 8.0,
+        "height": 1.74
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m modular street grid with zero gap (asphalt surface top at Z=0.20m, raised curbs at Z=0.36m)."
+    },
+    {
+      "id": "bus_stop_smart_shelter",
+      "name": "Bus_Stop_Smart_Shelter",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Bus_Stop_Smart_Shelter/Bus_Stop_Smart_Shelter.fbx",
+        "glb": "models/Bus_Stop_Smart_Shelter/Bus_Stop_Smart_Shelter.glb",
+        "textures_dir": "models/Bus_Stop_Smart_Shelter/textures"
+      },
+      "dimensions_meters": {
+        "width": 4.8,
+        "depth": 2.1,
+        "height": 3.233
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (4.80x2.10x3.23m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "car_2026_city_taxi",
+      "name": "Car_2026_City_Taxi",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_2026_City_Taxi/Car_2026_City_Taxi.fbx",
+        "glb": "models/Car_2026_City_Taxi/Car_2026_City_Taxi.glb",
+        "textures_dir": "models/Car_2026_City_Taxi/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.38,
+        "depth": 4.81,
+        "height": 1.6
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.38x4.81x1.60m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z."
+    },
+    {
+      "id": "car_2026_convertible_gt",
+      "name": "Car_2026_Convertible_GT",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_2026_Convertible_GT/Car_2026_Convertible_GT.fbx",
+        "glb": "models/Car_2026_Convertible_GT/Car_2026_Convertible_GT.glb",
+        "textures_dir": "models/Car_2026_Convertible_GT/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.4,
+        "depth": 4.56,
+        "height": 1.21
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_2026_Convertible_GT/textures/Car_2026_Convertible_GT_Paint_CoralPink.png",
+        "models/Car_2026_Convertible_GT/textures/Car_2026_Convertible_GT_Paint_MidnightBlack.png",
+        "models/Car_2026_Convertible_GT/textures/Car_2026_Convertible_GT_Paint_PearlWhite.png",
+        "models/Car_2026_Convertible_GT/textures/Car_2026_Convertible_GT_Paint_RoyalPurple.png",
+        "models/Car_2026_Convertible_GT/textures/Car_2026_Convertible_GT_Paint_SolarYellow.png",
+        "models/Car_2026_Convertible_GT/textures/Car_2026_Convertible_GT_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.40x4.56x1.21m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_2026_cyber_pickup",
+      "name": "Car_2026_Cyber_Pickup",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_2026_Cyber_Pickup/Car_2026_Cyber_Pickup.fbx",
+        "glb": "models/Car_2026_Cyber_Pickup/Car_2026_Cyber_Pickup.glb",
+        "textures_dir": "models/Car_2026_Cyber_Pickup/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.52,
+        "depth": 5.46,
+        "height": 1.78
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_2026_Cyber_Pickup/textures/Car_2026_Cyber_Pickup_Paint_CoralPink.png",
+        "models/Car_2026_Cyber_Pickup/textures/Car_2026_Cyber_Pickup_Paint_MidnightBlack.png",
+        "models/Car_2026_Cyber_Pickup/textures/Car_2026_Cyber_Pickup_Paint_PearlWhite.png",
+        "models/Car_2026_Cyber_Pickup/textures/Car_2026_Cyber_Pickup_Paint_RoyalPurple.png",
+        "models/Car_2026_Cyber_Pickup/textures/Car_2026_Cyber_Pickup_Paint_SolarYellow.png",
+        "models/Car_2026_Cyber_Pickup/textures/Car_2026_Cyber_Pickup_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.52x5.46x1.78m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_2026_hypercar",
+      "name": "Car_2026_Hypercar",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_2026_Hypercar/Car_2026_Hypercar.fbx",
+        "glb": "models/Car_2026_Hypercar/Car_2026_Hypercar.glb",
+        "textures_dir": "models/Car_2026_Hypercar/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.48,
+        "depth": 4.725,
+        "height": 1.23
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_2026_Hypercar/textures/Car_2026_Hypercar_Paint_CoralPink.png",
+        "models/Car_2026_Hypercar/textures/Car_2026_Hypercar_Paint_MidnightBlack.png",
+        "models/Car_2026_Hypercar/textures/Car_2026_Hypercar_Paint_PearlWhite.png",
+        "models/Car_2026_Hypercar/textures/Car_2026_Hypercar_Paint_RoyalPurple.png",
+        "models/Car_2026_Hypercar/textures/Car_2026_Hypercar_Paint_SolarYellow.png",
+        "models/Car_2026_Hypercar/textures/Car_2026_Hypercar_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.48x4.72x1.23m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_2026_jdm_drift_coupe",
+      "name": "Car_2026_JDM_Drift_Coupe",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_2026_JDM_Drift_Coupe/Car_2026_JDM_Drift_Coupe.fbx",
+        "glb": "models/Car_2026_JDM_Drift_Coupe/Car_2026_JDM_Drift_Coupe.glb",
+        "textures_dir": "models/Car_2026_JDM_Drift_Coupe/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.5,
+        "depth": 4.68,
+        "height": 1.33
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_2026_JDM_Drift_Coupe/textures/Car_2026_JDM_Drift_Coupe_Paint_CoralPink.png",
+        "models/Car_2026_JDM_Drift_Coupe/textures/Car_2026_JDM_Drift_Coupe_Paint_MidnightBlack.png",
+        "models/Car_2026_JDM_Drift_Coupe/textures/Car_2026_JDM_Drift_Coupe_Paint_PearlWhite.png",
+        "models/Car_2026_JDM_Drift_Coupe/textures/Car_2026_JDM_Drift_Coupe_Paint_RoyalPurple.png",
+        "models/Car_2026_JDM_Drift_Coupe/textures/Car_2026_JDM_Drift_Coupe_Paint_SolarYellow.png",
+        "models/Car_2026_JDM_Drift_Coupe/textures/Car_2026_JDM_Drift_Coupe_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.50x4.68x1.33m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_2026_modern_muscle",
+      "name": "Car_2026_Modern_Muscle",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_2026_Modern_Muscle/Car_2026_Modern_Muscle.fbx",
+        "glb": "models/Car_2026_Modern_Muscle/Car_2026_Modern_Muscle.glb",
+        "textures_dir": "models/Car_2026_Modern_Muscle/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.42,
+        "depth": 4.86,
+        "height": 1.32
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_2026_Modern_Muscle/textures/Car_2026_Modern_Muscle_Paint_CoralPink.png",
+        "models/Car_2026_Modern_Muscle/textures/Car_2026_Modern_Muscle_Paint_MidnightBlack.png",
+        "models/Car_2026_Modern_Muscle/textures/Car_2026_Modern_Muscle_Paint_PearlWhite.png",
+        "models/Car_2026_Modern_Muscle/textures/Car_2026_Modern_Muscle_Paint_RoyalPurple.png",
+        "models/Car_2026_Modern_Muscle/textures/Car_2026_Modern_Muscle_Paint_SolarYellow.png",
+        "models/Car_2026_Modern_Muscle/textures/Car_2026_Modern_Muscle_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.42x4.86x1.32m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_beach_dune_buggy",
+      "name": "Car_Beach_Dune_Buggy",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Beach_Dune_Buggy/Car_Beach_Dune_Buggy.fbx",
+        "glb": "models/Car_Beach_Dune_Buggy/Car_Beach_Dune_Buggy.glb",
+        "textures_dir": "models/Car_Beach_Dune_Buggy/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.069,
+        "depth": 3.505,
+        "height": 1.455
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Beach_Dune_Buggy/textures/Car_Beach_Dune_Buggy_Paint_CoralPink.png",
+        "models/Car_Beach_Dune_Buggy/textures/Car_Beach_Dune_Buggy_Paint_MidnightBlack.png",
+        "models/Car_Beach_Dune_Buggy/textures/Car_Beach_Dune_Buggy_Paint_PearlWhite.png",
+        "models/Car_Beach_Dune_Buggy/textures/Car_Beach_Dune_Buggy_Paint_RoyalPurple.png",
+        "models/Car_Beach_Dune_Buggy/textures/Car_Beach_Dune_Buggy_Paint_SolarYellow.png",
+        "models/Car_Beach_Dune_Buggy/textures/Car_Beach_Dune_Buggy_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.07x3.50x1.46m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_classic_lowrider_1964",
+      "name": "Car_Classic_Lowrider_1964",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Classic_Lowrider_1964/Car_Classic_Lowrider_1964.fbx",
+        "glb": "models/Car_Classic_Lowrider_1964/Car_Classic_Lowrider_1964.glb",
+        "textures_dir": "models/Car_Classic_Lowrider_1964/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.42,
+        "depth": 5.42,
+        "height": 1.179
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Classic_Lowrider_1964/textures/Car_Classic_Lowrider_1964_Paint_CoralPink.png",
+        "models/Car_Classic_Lowrider_1964/textures/Car_Classic_Lowrider_1964_Paint_MidnightBlack.png",
+        "models/Car_Classic_Lowrider_1964/textures/Car_Classic_Lowrider_1964_Paint_PearlWhite.png",
+        "models/Car_Classic_Lowrider_1964/textures/Car_Classic_Lowrider_1964_Paint_RoyalPurple.png",
+        "models/Car_Classic_Lowrider_1964/textures/Car_Classic_Lowrider_1964_Paint_SolarYellow.png",
+        "models/Car_Classic_Lowrider_1964/textures/Car_Classic_Lowrider_1964_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.42x5.42x1.18m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_classic_muscle_1970",
+      "name": "Car_Classic_Muscle_1970",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Classic_Muscle_1970/Car_Classic_Muscle_1970.fbx",
+        "glb": "models/Car_Classic_Muscle_1970/Car_Classic_Muscle_1970.glb",
+        "textures_dir": "models/Car_Classic_Muscle_1970/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.42,
+        "depth": 5.04,
+        "height": 1.34
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Classic_Muscle_1970/textures/Car_Classic_Muscle_1970_Paint_CoralPink.png",
+        "models/Car_Classic_Muscle_1970/textures/Car_Classic_Muscle_1970_Paint_MidnightBlack.png",
+        "models/Car_Classic_Muscle_1970/textures/Car_Classic_Muscle_1970_Paint_PearlWhite.png",
+        "models/Car_Classic_Muscle_1970/textures/Car_Classic_Muscle_1970_Paint_RoyalPurple.png",
+        "models/Car_Classic_Muscle_1970/textures/Car_Classic_Muscle_1970_Paint_SolarYellow.png",
+        "models/Car_Classic_Muscle_1970/textures/Car_Classic_Muscle_1970_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.42x5.04x1.34m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_food_truck_vice",
+      "name": "Car_Food_Truck_Vice",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Food_Truck_Vice/Car_Food_Truck_Vice.fbx",
+        "glb": "models/Car_Food_Truck_Vice/Car_Food_Truck_Vice.glb",
+        "textures_dir": "models/Car_Food_Truck_Vice/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.26,
+        "depth": 5.62,
+        "height": 3.13
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Food_Truck_Vice/textures/Car_Food_Truck_Vice_Paint_CoralPink.png",
+        "models/Car_Food_Truck_Vice/textures/Car_Food_Truck_Vice_Paint_MidnightBlack.png",
+        "models/Car_Food_Truck_Vice/textures/Car_Food_Truck_Vice_Paint_PearlWhite.png",
+        "models/Car_Food_Truck_Vice/textures/Car_Food_Truck_Vice_Paint_RoyalPurple.png",
+        "models/Car_Food_Truck_Vice/textures/Car_Food_Truck_Vice_Paint_SolarYellow.png",
+        "models/Car_Food_Truck_Vice/textures/Car_Food_Truck_Vice_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (3.26x5.62x3.13m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_luxury_stretch_limousine",
+      "name": "Car_Luxury_Stretch_Limousine",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Luxury_Stretch_Limousine/Car_Luxury_Stretch_Limousine.fbx",
+        "glb": "models/Car_Luxury_Stretch_Limousine/Car_Luxury_Stretch_Limousine.glb",
+        "textures_dir": "models/Car_Luxury_Stretch_Limousine/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.44,
+        "depth": 7.54,
+        "height": 1.6
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Luxury_Stretch_Limousine/textures/Car_Luxury_Stretch_Limousine_Paint_CoralPink.png",
+        "models/Car_Luxury_Stretch_Limousine/textures/Car_Luxury_Stretch_Limousine_Paint_MidnightBlack.png",
+        "models/Car_Luxury_Stretch_Limousine/textures/Car_Luxury_Stretch_Limousine_Paint_PearlWhite.png",
+        "models/Car_Luxury_Stretch_Limousine/textures/Car_Luxury_Stretch_Limousine_Paint_RoyalPurple.png",
+        "models/Car_Luxury_Stretch_Limousine/textures/Car_Luxury_Stretch_Limousine_Paint_SolarYellow.png",
+        "models/Car_Luxury_Stretch_Limousine/textures/Car_Luxury_Stretch_Limousine_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.44x7.54x1.60m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_offroad_4x4_jeep",
+      "name": "Car_Offroad_4x4_Jeep",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Offroad_4x4_Jeep/Car_Offroad_4x4_Jeep.fbx",
+        "glb": "models/Car_Offroad_4x4_Jeep/Car_Offroad_4x4_Jeep.glb",
+        "textures_dir": "models/Car_Offroad_4x4_Jeep/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.38,
+        "depth": 4.67,
+        "height": 1.8
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Offroad_4x4_Jeep/textures/Car_Offroad_4x4_Jeep_Paint_CoralPink.png",
+        "models/Car_Offroad_4x4_Jeep/textures/Car_Offroad_4x4_Jeep_Paint_MidnightBlack.png",
+        "models/Car_Offroad_4x4_Jeep/textures/Car_Offroad_4x4_Jeep_Paint_PearlWhite.png",
+        "models/Car_Offroad_4x4_Jeep/textures/Car_Offroad_4x4_Jeep_Paint_RoyalPurple.png",
+        "models/Car_Offroad_4x4_Jeep/textures/Car_Offroad_4x4_Jeep_Paint_SolarYellow.png",
+        "models/Car_Offroad_4x4_Jeep/textures/Car_Offroad_4x4_Jeep_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.38x4.67x1.80m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_resort_golf_cart",
+      "name": "Car_Resort_Golf_Cart",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Resort_Golf_Cart/Car_Resort_Golf_Cart.fbx",
+        "glb": "models/Car_Resort_Golf_Cart/Car_Resort_Golf_Cart.glb",
+        "textures_dir": "models/Car_Resort_Golf_Cart/textures"
+      },
+      "dimensions_meters": {
+        "width": 1.494,
+        "depth": 2.814,
+        "height": 1.87
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Resort_Golf_Cart/textures/Car_Resort_Golf_Cart_Paint_CoralPink.png",
+        "models/Car_Resort_Golf_Cart/textures/Car_Resort_Golf_Cart_Paint_MidnightBlack.png",
+        "models/Car_Resort_Golf_Cart/textures/Car_Resort_Golf_Cart_Paint_PearlWhite.png",
+        "models/Car_Resort_Golf_Cart/textures/Car_Resort_Golf_Cart_Paint_RoyalPurple.png",
+        "models/Car_Resort_Golf_Cart/textures/Car_Resort_Golf_Cart_Paint_SolarYellow.png",
+        "models/Car_Resort_Golf_Cart/textures/Car_Resort_Golf_Cart_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (1.49x2.81x1.87m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_retro_80s_wedge_super",
+      "name": "Car_Retro_80s_Wedge_Super",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Retro_80s_Wedge_Super/Car_Retro_80s_Wedge_Super.fbx",
+        "glb": "models/Car_Retro_80s_Wedge_Super/Car_Retro_80s_Wedge_Super.glb",
+        "textures_dir": "models/Car_Retro_80s_Wedge_Super/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.48,
+        "depth": 4.61,
+        "height": 1.12
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Retro_80s_Wedge_Super/textures/Car_Retro_80s_Wedge_Super_Paint_CoralPink.png",
+        "models/Car_Retro_80s_Wedge_Super/textures/Car_Retro_80s_Wedge_Super_Paint_MidnightBlack.png",
+        "models/Car_Retro_80s_Wedge_Super/textures/Car_Retro_80s_Wedge_Super_Paint_PearlWhite.png",
+        "models/Car_Retro_80s_Wedge_Super/textures/Car_Retro_80s_Wedge_Super_Paint_RoyalPurple.png",
+        "models/Car_Retro_80s_Wedge_Super/textures/Car_Retro_80s_Wedge_Super_Paint_SolarYellow.png",
+        "models/Car_Retro_80s_Wedge_Super/textures/Car_Retro_80s_Wedge_Super_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.48x4.61x1.12m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "car_retro_surf_camper_van",
+      "name": "Car_Retro_Surf_Camper_Van",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Car_Retro_Surf_Camper_Van/Car_Retro_Surf_Camper_Van.fbx",
+        "glb": "models/Car_Retro_Surf_Camper_Van/Car_Retro_Surf_Camper_Van.glb",
+        "textures_dir": "models/Car_Retro_Surf_Camper_Van/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.38,
+        "depth": 4.73,
+        "height": 2.265
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Car_Retro_Surf_Camper_Van/textures/Car_Retro_Surf_Camper_Van_Paint_CoralPink.png",
+        "models/Car_Retro_Surf_Camper_Van/textures/Car_Retro_Surf_Camper_Van_Paint_MidnightBlack.png",
+        "models/Car_Retro_Surf_Camper_Van/textures/Car_Retro_Surf_Camper_Van_Paint_PearlWhite.png",
+        "models/Car_Retro_Surf_Camper_Van/textures/Car_Retro_Surf_Camper_Van_Paint_RoyalPurple.png",
+        "models/Car_Retro_Surf_Camper_Van/textures/Car_Retro_Surf_Camper_Van_Paint_SolarYellow.png",
+        "models/Car_Retro_Surf_Camper_Van/textures/Car_Retro_Surf_Camper_Van_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.38x4.73x2.27m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "condo_wave_balcony_tower",
+      "name": "Condo_Wave_Balcony_Tower",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Condo_Wave_Balcony_Tower/Condo_Wave_Balcony_Tower.fbx",
+        "glb": "models/Condo_Wave_Balcony_Tower/Condo_Wave_Balcony_Tower.glb",
+        "textures_dir": "models/Condo_Wave_Balcony_Tower/textures"
+      },
+      "dimensions_meters": {
+        "width": 20.4,
+        "depth": 17.727,
+        "height": 20.395
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (20.4x17.7x20.4m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "ev_supercharger_station",
+      "name": "EV_Supercharger_Station",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/EV_Supercharger_Station/EV_Supercharger_Station.fbx",
+        "glb": "models/EV_Supercharger_Station/EV_Supercharger_Station.glb",
+        "textures_dir": "models/EV_Supercharger_Station/textures"
+      },
+      "dimensions_meters": {
+        "width": 4.4,
+        "depth": 1.95,
+        "height": 2.265
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (4.40x1.95x2.27m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "e_scooter_rental_dock",
+      "name": "E_Scooter_Rental_Dock",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/E_Scooter_Rental_Dock/E_Scooter_Rental_Dock.fbx",
+        "glb": "models/E_Scooter_Rental_Dock/E_Scooter_Rental_Dock.glb",
+        "textures_dir": "models/E_Scooter_Rental_Dock/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.65,
+        "depth": 1.485,
+        "height": 1.1
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (2.65x1.49x1.10m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "fire_hydrant_bollard_set",
+      "name": "Fire_Hydrant_Bollard_Set",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Fire_Hydrant_Bollard_Set/Fire_Hydrant_Bollard_Set.fbx",
+        "glb": "models/Fire_Hydrant_Bollard_Set/Fire_Hydrant_Bollard_Set.glb",
+        "textures_dir": "models/Fire_Hydrant_Bollard_Set/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.13,
+        "depth": 0.47,
+        "height": 0.93
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (2.13x0.47x0.93m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "gov_ambulance_2026",
+      "name": "Gov_Ambulance_2026",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Gov_Ambulance_2026/Gov_Ambulance_2026.fbx",
+        "glb": "models/Gov_Ambulance_2026/Gov_Ambulance_2026.glb",
+        "textures_dir": "models/Gov_Ambulance_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.6,
+        "depth": 5.83,
+        "height": 2.69
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.60x5.83x2.69m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z."
+    },
+    {
+      "id": "gov_city_hall_2026",
+      "name": "Gov_City_Hall_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Gov_City_Hall_2026/Gov_City_Hall_2026.fbx",
+        "glb": "models/Gov_City_Hall_2026/Gov_City_Hall_2026.glb",
+        "textures_dir": "models/Gov_City_Hall_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 24.0,
+        "depth": 19.427,
+        "height": 22.575
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (24.0x19.4x22.6m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "gov_city_hospital_2026",
+      "name": "Gov_City_Hospital_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Gov_City_Hospital_2026/Gov_City_Hospital_2026.fbx",
+        "glb": "models/Gov_City_Hospital_2026/Gov_City_Hospital_2026.glb",
+        "textures_dir": "models/Gov_City_Hospital_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 26.0,
+        "depth": 23.527,
+        "height": 16.54
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (26.0x23.5x16.5m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "gov_coast_guard_patrol_boat",
+      "name": "Gov_Coast_Guard_Patrol_Boat",
+      "category": "vehicle_sea",
+      "paths": {
+        "fbx": "models/Gov_Coast_Guard_Patrol_Boat/Gov_Coast_Guard_Patrol_Boat.fbx",
+        "glb": "models/Gov_Coast_Guard_Patrol_Boat/Gov_Coast_Guard_Patrol_Boat.glb",
+        "textures_dir": "models/Gov_Coast_Guard_Patrol_Boat/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.98,
+        "depth": 8.83,
+        "height": 2.82
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Place on ocean/canal water plane around Z=0.04m, forward +Y (2.98x8.83x2.82m). Watercraft floats cleanly at water plane Z=0.04m."
+    },
+    {
+      "id": "gov_fire_station_2026",
+      "name": "Gov_Fire_Station_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Gov_Fire_Station_2026/Gov_Fire_Station_2026.fbx",
+        "glb": "models/Gov_Fire_Station_2026/Gov_Fire_Station_2026.glb",
+        "textures_dir": "models/Gov_Fire_Station_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 22.0,
+        "depth": 18.0,
+        "height": 15.53
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (22.0x18.0x15.5m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "gov_fire_truck_ladder_2026",
+      "name": "Gov_Fire_Truck_Ladder_2026",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Gov_Fire_Truck_Ladder_2026/Gov_Fire_Truck_Ladder_2026.fbx",
+        "glb": "models/Gov_Fire_Truck_Ladder_2026/Gov_Fire_Truck_Ladder_2026.glb",
+        "textures_dir": "models/Gov_Fire_Truck_Ladder_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.88,
+        "depth": 8.79,
+        "height": 3.55
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL1",
+        "Wheel_RL2",
+        "Wheel_RR1",
+        "Wheel_RR2"
+      ],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.88x8.79x3.55m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL1', 'Wheel_RL2', 'Wheel_RR1', 'Wheel_RR2'] around local X axis proportional to wheel travel; steer front wheels on local Z."
+    },
+    {
+      "id": "gov_police_hq_2026",
+      "name": "Gov_Police_HQ_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Gov_Police_HQ_2026/Gov_Police_HQ_2026.fbx",
+        "glb": "models/Gov_Police_HQ_2026/Gov_Police_HQ_2026.glb",
+        "textures_dir": "models/Gov_Police_HQ_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 26.0,
+        "depth": 20.0,
+        "height": 20.125
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (26.0x20.0x20.1m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "gov_police_interceptor_2026",
+      "name": "Gov_Police_Interceptor_2026",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Gov_Police_Interceptor_2026/Gov_Police_Interceptor_2026.fbx",
+        "glb": "models/Gov_Police_Interceptor_2026/Gov_Police_Interceptor_2026.glb",
+        "textures_dir": "models/Gov_Police_Interceptor_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.4,
+        "depth": 5.12,
+        "height": 1.58
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.40x5.12x1.58m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z."
+    },
+    {
+      "id": "gov_police_swat_suv",
+      "name": "Gov_Police_SWAT_SUV",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Gov_Police_SWAT_SUV/Gov_Police_SWAT_SUV.fbx",
+        "glb": "models/Gov_Police_SWAT_SUV/Gov_Police_SWAT_SUV.glb",
+        "textures_dir": "models/Gov_Police_SWAT_SUV/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.56,
+        "depth": 5.44,
+        "height": 2.02
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.56x5.44x2.02m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z."
+    },
+    {
+      "id": "gov_vice_central_bank",
+      "name": "Gov_Vice_Central_Bank",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Gov_Vice_Central_Bank/Gov_Vice_Central_Bank.fbx",
+        "glb": "models/Gov_Vice_Central_Bank/Gov_Vice_Central_Bank.glb",
+        "textures_dir": "models/Gov_Vice_Central_Bank/textures"
+      },
+      "dimensions_meters": {
+        "width": 22.0,
+        "depth": 18.285,
+        "height": 14.211
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (22.0x18.3x14.2m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "hedge_modular_villa",
+      "name": "Hedge_Modular_Villa",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Hedge_Modular_Villa/Hedge_Modular_Villa.fbx",
+        "glb": "models/Hedge_Modular_Villa/Hedge_Modular_Villa.glb",
+        "textures_dir": "models/Hedge_Modular_Villa/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.126,
+        "depth": 0.934,
+        "height": 1.463
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (2.13x0.93x1.46m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "hotel_ocean_drive_2026",
+      "name": "Hotel_Ocean_Drive_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Hotel_Ocean_Drive_2026/Hotel_Ocean_Drive_2026.fbx",
+        "glb": "models/Hotel_Ocean_Drive_2026/Hotel_Ocean_Drive_2026.glb",
+        "textures_dir": "models/Hotel_Ocean_Drive_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 22.4,
+        "depth": 18.4,
+        "height": 22.7
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (22.4x18.4x22.7m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "house_canal_boat_dock",
+      "name": "House_Canal_Boat_Dock",
+      "category": "building",
+      "paths": {
+        "fbx": "models/House_Canal_Boat_Dock/House_Canal_Boat_Dock.fbx",
+        "glb": "models/House_Canal_Boat_Dock/House_Canal_Boat_Dock.glb",
+        "textures_dir": "models/House_Canal_Boat_Dock/textures"
+      },
+      "dimensions_meters": {
+        "width": 20.0,
+        "depth": 19.0,
+        "height": 9.322
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (20.0x19.0x9.3m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "house_suburban_modern_2026",
+      "name": "House_Suburban_Modern_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/House_Suburban_Modern_2026/House_Suburban_Modern_2026.fbx",
+        "glb": "models/House_Suburban_Modern_2026/House_Suburban_Modern_2026.glb",
+        "textures_dir": "models/House_Suburban_Modern_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 20.793,
+        "depth": 17.6,
+        "height": 8.793
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (20.8x17.6x8.8m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "marina_wood_pier_8m",
+      "name": "Marina_Wood_Pier_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Marina_Wood_Pier_8m/Marina_Wood_Pier_8m.fbx",
+        "glb": "models/Marina_Wood_Pier_8m/Marina_Wood_Pier_8m.glb",
+        "textures_dir": "models/Marina_Wood_Pier_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 2.0
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m coastal water grid extending over water plane (Z=0). Wooden pier deck sits at Z=1.22m."
+    },
+    {
+      "id": "moto_2026_cruiser_naked",
+      "name": "Moto_2026_Cruiser_Naked",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Moto_2026_Cruiser_Naked/Moto_2026_Cruiser_Naked.fbx",
+        "glb": "models/Moto_2026_Cruiser_Naked/Moto_2026_Cruiser_Naked.glb",
+        "textures_dir": "models/Moto_2026_Cruiser_Naked/textures"
+      },
+      "dimensions_meters": {
+        "width": 0.79,
+        "depth": 2.18,
+        "height": 1.135
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_Front",
+        "Wheel_Rear"
+      ],
+      "swappable_textures": [
+        "models/Moto_2026_Cruiser_Naked/textures/Moto_2026_Cruiser_Naked_Paint_CoralPink.png",
+        "models/Moto_2026_Cruiser_Naked/textures/Moto_2026_Cruiser_Naked_Paint_MidnightBlack.png",
+        "models/Moto_2026_Cruiser_Naked/textures/Moto_2026_Cruiser_Naked_Paint_PearlWhite.png",
+        "models/Moto_2026_Cruiser_Naked/textures/Moto_2026_Cruiser_Naked_Paint_RoyalPurple.png",
+        "models/Moto_2026_Cruiser_Naked/textures/Moto_2026_Cruiser_Naked_Paint_SolarYellow.png",
+        "models/Moto_2026_Cruiser_Naked/textures/Moto_2026_Cruiser_Naked_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (0.79x2.18x1.14m). Rotate ['Wheel_Front', 'Wheel_Rear'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "moto_2026_superbike",
+      "name": "Moto_2026_Superbike",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Moto_2026_Superbike/Moto_2026_Superbike.fbx",
+        "glb": "models/Moto_2026_Superbike/Moto_2026_Superbike.glb",
+        "textures_dir": "models/Moto_2026_Superbike/textures"
+      },
+      "dimensions_meters": {
+        "width": 0.69,
+        "depth": 2.08,
+        "height": 1.175
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_Front",
+        "Wheel_Rear"
+      ],
+      "swappable_textures": [
+        "models/Moto_2026_Superbike/textures/Moto_2026_Superbike_Paint_CoralPink.png",
+        "models/Moto_2026_Superbike/textures/Moto_2026_Superbike_Paint_MidnightBlack.png",
+        "models/Moto_2026_Superbike/textures/Moto_2026_Superbike_Paint_PearlWhite.png",
+        "models/Moto_2026_Superbike/textures/Moto_2026_Superbike_Paint_RoyalPurple.png",
+        "models/Moto_2026_Superbike/textures/Moto_2026_Superbike_Paint_SolarYellow.png",
+        "models/Moto_2026_Superbike/textures/Moto_2026_Superbike_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (0.69x2.08x1.18m). Rotate ['Wheel_Front', 'Wheel_Rear'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "outdoor_cafe_patio_set",
+      "name": "Outdoor_Cafe_Patio_Set",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Outdoor_Cafe_Patio_Set/Outdoor_Cafe_Patio_Set.fbx",
+        "glb": "models/Outdoor_Cafe_Patio_Set/Outdoor_Cafe_Patio_Set.glb",
+        "textures_dir": "models/Outdoor_Cafe_Patio_Set/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.741,
+        "depth": 2.768,
+        "height": 2.762
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (2.74x2.77x2.76m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "park_bench_modern_2026",
+      "name": "Park_Bench_Modern_2026",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Park_Bench_Modern_2026/Park_Bench_Modern_2026.fbx",
+        "glb": "models/Park_Bench_Modern_2026/Park_Bench_Modern_2026.glb",
+        "textures_dir": "models/Park_Bench_Modern_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.05,
+        "depth": 0.73,
+        "height": 0.974
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (2.05x0.73x0.97m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "plant_birdofparadise_bed",
+      "name": "Plant_BirdOfParadise_Bed",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Plant_BirdOfParadise_Bed/Plant_BirdOfParadise_Bed.fbx",
+        "glb": "models/Plant_BirdOfParadise_Bed/Plant_BirdOfParadise_Bed.glb",
+        "textures_dir": "models/Plant_BirdOfParadise_Bed/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.654,
+        "depth": 2.231,
+        "height": 1.854
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (2.65x2.23x1.85m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "planter_modern_tropical",
+      "name": "Planter_Modern_Tropical",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Planter_Modern_Tropical/Planter_Modern_Tropical.fbx",
+        "glb": "models/Planter_Modern_Tropical/Planter_Modern_Tropical.glb",
+        "textures_dir": "models/Planter_Modern_Tropical/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.72,
+        "depth": 2.72,
+        "height": 1.835
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (2.72x2.72x1.83m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "road_boulevard_median_8m",
+      "name": "Road_Boulevard_Median_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Road_Boulevard_Median_8m/Road_Boulevard_Median_8m.fbx",
+        "glb": "models/Road_Boulevard_Median_8m/Road_Boulevard_Median_8m.glb",
+        "textures_dir": "models/Road_Boulevard_Median_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 1.16
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m modular street grid with zero gap (asphalt surface top at Z=0.20m, raised curbs at Z=0.36m)."
+    },
+    {
+      "id": "road_corner_90_8m",
+      "name": "Road_Corner_90_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Road_Corner_90_8m/Road_Corner_90_8m.fbx",
+        "glb": "models/Road_Corner_90_8m/Road_Corner_90_8m.glb",
+        "textures_dir": "models/Road_Corner_90_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 0.36
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m modular street grid with zero gap (asphalt surface top at Z=0.20m, raised curbs at Z=0.36m)."
+    },
+    {
+      "id": "road_crossroad_4way_8m",
+      "name": "Road_Crossroad_4Way_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Road_Crossroad_4Way_8m/Road_Crossroad_4Way_8m.fbx",
+        "glb": "models/Road_Crossroad_4Way_8m/Road_Crossroad_4Way_8m.glb",
+        "textures_dir": "models/Road_Crossroad_4Way_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 0.375
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m modular street grid with zero gap (asphalt surface top at Z=0.20m, raised curbs at Z=0.36m)."
+    },
+    {
+      "id": "road_parking_lot_ev_8m",
+      "name": "Road_Parking_Lot_EV_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Road_Parking_Lot_EV_8m/Road_Parking_Lot_EV_8m.fbx",
+        "glb": "models/Road_Parking_Lot_EV_8m/Road_Parking_Lot_EV_8m.glb",
+        "textures_dir": "models/Road_Parking_Lot_EV_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 1.74
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m modular street grid with zero gap (asphalt surface top at Z=0.20m, raised curbs at Z=0.36m)."
+    },
+    {
+      "id": "road_straight_2lane_8m",
+      "name": "Road_Straight_2Lane_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Road_Straight_2Lane_8m/Road_Straight_2Lane_8m.fbx",
+        "glb": "models/Road_Straight_2Lane_8m/Road_Straight_2Lane_8m.glb",
+        "textures_dir": "models/Road_Straight_2Lane_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 0.36
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m modular street grid with zero gap (asphalt surface top at Z=0.20m, raised curbs at Z=0.36m)."
+    },
+    {
+      "id": "road_t_junction_8m",
+      "name": "Road_T_Junction_8m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Road_T_Junction_8m/Road_T_Junction_8m.fbx",
+        "glb": "models/Road_T_Junction_8m/Road_T_Junction_8m.glb",
+        "textures_dir": "models/Road_T_Junction_8m/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 0.36
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap to 8x8m modular street grid with zero gap (asphalt surface top at Z=0.20m, raised curbs at Z=0.36m)."
+    },
+    {
+      "id": "road_work_barrier_cones",
+      "name": "Road_Work_Barrier_Cones",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Road_Work_Barrier_Cones/Road_Work_Barrier_Cones.fbx",
+        "glb": "models/Road_Work_Barrier_Cones/Road_Work_Barrier_Cones.glb",
+        "textures_dir": "models/Road_Work_Barrier_Cones/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.3,
+        "depth": 1.205,
+        "height": 1.196
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (3.30x1.21x1.20m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "rock_coastal_reef_cluster",
+      "name": "Rock_Coastal_Reef_Cluster",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Rock_Coastal_Reef_Cluster/Rock_Coastal_Reef_Cluster.fbx",
+        "glb": "models/Rock_Coastal_Reef_Cluster/Rock_Coastal_Reef_Cluster.glb",
+        "textures_dir": "models/Rock_Coastal_Reef_Cluster/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.907,
+        "depth": 2.931,
+        "height": 1.734
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (3.91x2.93x1.73m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "rooftop_ac_drone_pad",
+      "name": "Rooftop_AC_Drone_Pad",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Rooftop_AC_Drone_Pad/Rooftop_AC_Drone_Pad.fbx",
+        "glb": "models/Rooftop_AC_Drone_Pad/Rooftop_AC_Drone_Pad.glb",
+        "textures_dir": "models/Rooftop_AC_Drone_Pad/textures"
+      },
+      "dimensions_meters": {
+        "width": 6.064,
+        "depth": 3.7,
+        "height": 0.971
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (6.06x3.70x0.97m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "sidewalk_plaza_tile_4m",
+      "name": "Sidewalk_Plaza_Tile_4m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Sidewalk_Plaza_Tile_4m/Sidewalk_Plaza_Tile_4m.fbx",
+        "glb": "models/Sidewalk_Plaza_Tile_4m/Sidewalk_Plaza_Tile_4m.glb",
+        "textures_dir": "models/Sidewalk_Plaza_Tile_4m/textures"
+      },
+      "dimensions_meters": {
+        "width": 4.0,
+        "depth": 4.0,
+        "height": 0.25
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap cleanly to 4x4m modular sidewalk/fence grid (pivot at bottom center Z=0, 4.0x4.0m). Top surface aligns with street curbs."
+    },
+    {
+      "id": "skyscraper_neo_deco_pink",
+      "name": "Skyscraper_Neo_Deco_Pink",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Skyscraper_Neo_Deco_Pink/Skyscraper_Neo_Deco_Pink.fbx",
+        "glb": "models/Skyscraper_Neo_Deco_Pink/Skyscraper_Neo_Deco_Pink.glb",
+        "textures_dir": "models/Skyscraper_Neo_Deco_Pink/textures"
+      },
+      "dimensions_meters": {
+        "width": 21.0,
+        "depth": 19.627,
+        "height": 39.1
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (21.0x19.6x39.1m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "skyscraper_vice_cyber_tower",
+      "name": "Skyscraper_Vice_Cyber_Tower",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Skyscraper_Vice_Cyber_Tower/Skyscraper_Vice_Cyber_Tower.fbx",
+        "glb": "models/Skyscraper_Vice_Cyber_Tower/Skyscraper_Vice_Cyber_Tower.glb",
+        "textures_dir": "models/Skyscraper_Vice_Cyber_Tower/textures"
+      },
+      "dimensions_meters": {
+        "width": 22.393,
+        "depth": 20.915,
+        "height": 41.16
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (22.4x20.9x41.2m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "street_lamp_double_2026",
+      "name": "Street_Lamp_Double_2026",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Street_Lamp_Double_2026/Street_Lamp_Double_2026.fbx",
+        "glb": "models/Street_Lamp_Double_2026/Street_Lamp_Double_2026.glb",
+        "textures_dir": "models/Street_Lamp_Double_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 4.42,
+        "depth": 0.56,
+        "height": 6.245
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (4.42x0.56x6.25m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "traffic_light_gantry_2026",
+      "name": "Traffic_Light_Gantry_2026",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Traffic_Light_Gantry_2026/Traffic_Light_Gantry_2026.fbx",
+        "glb": "models/Traffic_Light_Gantry_2026/Traffic_Light_Gantry_2026.glb",
+        "textures_dir": "models/Traffic_Light_Gantry_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 5.165,
+        "depth": 0.92,
+        "height": 5.83
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (5.17x0.92x5.83m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "trash_dumpster_alley",
+      "name": "Trash_Dumpster_Alley",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Trash_Dumpster_Alley/Trash_Dumpster_Alley.fbx",
+        "glb": "models/Trash_Dumpster_Alley/Trash_Dumpster_Alley.glb",
+        "textures_dir": "models/Trash_Dumpster_Alley/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.203,
+        "depth": 1.558,
+        "height": 1.978
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (3.20x1.56x1.98m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "trash_recycle_bin_modern",
+      "name": "Trash_Recycle_Bin_Modern",
+      "category": "prop",
+      "paths": {
+        "fbx": "models/Trash_Recycle_Bin_Modern/Trash_Recycle_Bin_Modern.fbx",
+        "glb": "models/Trash_Recycle_Bin_Modern/Trash_Recycle_Bin_Modern.glb",
+        "textures_dir": "models/Trash_Recycle_Bin_Modern/textures"
+      },
+      "dimensions_meters": {
+        "width": 1.92,
+        "depth": 0.685,
+        "height": 1.24
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Street-level prop (1.92x0.69x1.24m). Place on sidewalk plaza (Z=0.25m) or street curb edge (Z=0.36m)."
+    },
+    {
+      "id": "tree_banana_tropical_cluster",
+      "name": "Tree_Banana_Tropical_Cluster",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Tree_Banana_Tropical_Cluster/Tree_Banana_Tropical_Cluster.fbx",
+        "glb": "models/Tree_Banana_Tropical_Cluster/Tree_Banana_Tropical_Cluster.glb",
+        "textures_dir": "models/Tree_Banana_Tropical_Cluster/textures"
+      },
+      "dimensions_meters": {
+        "width": 5.308,
+        "depth": 4.1,
+        "height": 3.858
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (5.31x4.10x3.86m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "tree_bougainvillea_pink",
+      "name": "Tree_Bougainvillea_Pink",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Tree_Bougainvillea_Pink/Tree_Bougainvillea_Pink.fbx",
+        "glb": "models/Tree_Bougainvillea_Pink/Tree_Bougainvillea_Pink.glb",
+        "textures_dir": "models/Tree_Bougainvillea_Pink/textures"
+      },
+      "dimensions_meters": {
+        "width": 4.242,
+        "depth": 4.115,
+        "height": 4.726
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (4.24x4.12x4.73m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "tree_florida_cypress",
+      "name": "Tree_Florida_Cypress",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Tree_Florida_Cypress/Tree_Florida_Cypress.fbx",
+        "glb": "models/Tree_Florida_Cypress/Tree_Florida_Cypress.glb",
+        "textures_dir": "models/Tree_Florida_Cypress/textures"
+      },
+      "dimensions_meters": {
+        "width": 6.804,
+        "depth": 5.25,
+        "height": 7.615
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (6.80x5.25x7.62m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "tree_jacaranda_purple",
+      "name": "Tree_Jacaranda_Purple",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Tree_Jacaranda_Purple/Tree_Jacaranda_Purple.fbx",
+        "glb": "models/Tree_Jacaranda_Purple/Tree_Jacaranda_Purple.glb",
+        "textures_dir": "models/Tree_Jacaranda_Purple/textures"
+      },
+      "dimensions_meters": {
+        "width": 6.786,
+        "depth": 5.991,
+        "height": 7.202
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (6.79x5.99x7.20m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "tree_miami_palm_cluster",
+      "name": "Tree_Miami_Palm_Cluster",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Tree_Miami_Palm_Cluster/Tree_Miami_Palm_Cluster.fbx",
+        "glb": "models/Tree_Miami_Palm_Cluster/Tree_Miami_Palm_Cluster.glb",
+        "textures_dir": "models/Tree_Miami_Palm_Cluster/textures"
+      },
+      "dimensions_meters": {
+        "width": 8.123,
+        "depth": 6.737,
+        "height": 8.709
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (8.12x6.74x8.71m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "tree_miami_palm_tall",
+      "name": "Tree_Miami_Palm_Tall",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Tree_Miami_Palm_Tall/Tree_Miami_Palm_Tall.fbx",
+        "glb": "models/Tree_Miami_Palm_Tall/Tree_Miami_Palm_Tall.glb",
+        "textures_dir": "models/Tree_Miami_Palm_Tall/textures"
+      },
+      "dimensions_meters": {
+        "width": 5.038,
+        "depth": 4.984,
+        "height": 9.026
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (5.04x4.98x9.03m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "tree_royal_palm_boulevard",
+      "name": "Tree_Royal_Palm_Boulevard",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Tree_Royal_Palm_Boulevard/Tree_Royal_Palm_Boulevard.fbx",
+        "glb": "models/Tree_Royal_Palm_Boulevard/Tree_Royal_Palm_Boulevard.glb",
+        "textures_dir": "models/Tree_Royal_Palm_Boulevard/textures"
+      },
+      "dimensions_meters": {
+        "width": 5.038,
+        "depth": 4.984,
+        "height": 9.826
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (5.04x4.98x9.83m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "tree_tropical_banyan",
+      "name": "Tree_Tropical_Banyan",
+      "category": "nature",
+      "paths": {
+        "fbx": "models/Tree_Tropical_Banyan/Tree_Tropical_Banyan.fbx",
+        "glb": "models/Tree_Tropical_Banyan/Tree_Tropical_Banyan.glb",
+        "textures_dir": "models/Tree_Tropical_Banyan/textures"
+      },
+      "dimensions_meters": {
+        "width": 7.081,
+        "depth": 5.966,
+        "height": 6.574
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Foliage/coastal nature asset (7.08x5.97x6.57m). Scatter at Z=0 (or Z=0.25m on sidewalk planters) with varied Z rotation."
+    },
+    {
+      "id": "truck_box_delivery_cargo",
+      "name": "Truck_Box_Delivery_Cargo",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Truck_Box_Delivery_Cargo/Truck_Box_Delivery_Cargo.fbx",
+        "glb": "models/Truck_Box_Delivery_Cargo/Truck_Box_Delivery_Cargo.glb",
+        "textures_dir": "models/Truck_Box_Delivery_Cargo/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.68,
+        "depth": 6.6,
+        "height": 3.03
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Truck_Box_Delivery_Cargo/textures/Truck_Box_Delivery_Cargo_Paint_CoralPink.png",
+        "models/Truck_Box_Delivery_Cargo/textures/Truck_Box_Delivery_Cargo_Paint_MidnightBlack.png",
+        "models/Truck_Box_Delivery_Cargo/textures/Truck_Box_Delivery_Cargo_Paint_PearlWhite.png",
+        "models/Truck_Box_Delivery_Cargo/textures/Truck_Box_Delivery_Cargo_Paint_RoyalPurple.png",
+        "models/Truck_Box_Delivery_Cargo/textures/Truck_Box_Delivery_Cargo_Paint_SolarYellow.png",
+        "models/Truck_Box_Delivery_Cargo/textures/Truck_Box_Delivery_Cargo_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.68x6.60x3.03m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "truck_cargo_trailer",
+      "name": "Truck_Cargo_Trailer",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Truck_Cargo_Trailer/Truck_Cargo_Trailer.fbx",
+        "glb": "models/Truck_Cargo_Trailer/Truck_Cargo_Trailer.glb",
+        "textures_dir": "models/Truck_Cargo_Trailer/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.52,
+        "depth": 10.71,
+        "height": 4.02
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_RL1",
+        "Wheel_RL2",
+        "Wheel_RR1",
+        "Wheel_RR2"
+      ],
+      "swappable_textures": [
+        "models/Truck_Cargo_Trailer/textures/Truck_Cargo_Trailer_Paint_CoralPink.png",
+        "models/Truck_Cargo_Trailer/textures/Truck_Cargo_Trailer_Paint_MidnightBlack.png",
+        "models/Truck_Cargo_Trailer/textures/Truck_Cargo_Trailer_Paint_PearlWhite.png",
+        "models/Truck_Cargo_Trailer/textures/Truck_Cargo_Trailer_Paint_RoyalPurple.png",
+        "models/Truck_Cargo_Trailer/textures/Truck_Cargo_Trailer_Paint_SolarYellow.png",
+        "models/Truck_Cargo_Trailer/textures/Truck_Cargo_Trailer_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.52x10.71x4.02m). Rotate ['Wheel_RL1', 'Wheel_RL2', 'Wheel_RR1', 'Wheel_RR2'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "truck_semi_rig_2026",
+      "name": "Truck_Semi_Rig_2026",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Truck_Semi_Rig_2026/Truck_Semi_Rig_2026.fbx",
+        "glb": "models/Truck_Semi_Rig_2026/Truck_Semi_Rig_2026.glb",
+        "textures_dir": "models/Truck_Semi_Rig_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.9,
+        "depth": 7.44,
+        "height": 3.884
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL1",
+        "Wheel_RL2",
+        "Wheel_RR1",
+        "Wheel_RR2"
+      ],
+      "swappable_textures": [
+        "models/Truck_Semi_Rig_2026/textures/Truck_Semi_Rig_2026_Paint_CoralPink.png",
+        "models/Truck_Semi_Rig_2026/textures/Truck_Semi_Rig_2026_Paint_MidnightBlack.png",
+        "models/Truck_Semi_Rig_2026/textures/Truck_Semi_Rig_2026_Paint_PearlWhite.png",
+        "models/Truck_Semi_Rig_2026/textures/Truck_Semi_Rig_2026_Paint_RoyalPurple.png",
+        "models/Truck_Semi_Rig_2026/textures/Truck_Semi_Rig_2026_Paint_SolarYellow.png",
+        "models/Truck_Semi_Rig_2026/textures/Truck_Semi_Rig_2026_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.90x7.44x3.88m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL1', 'Wheel_RL2', 'Wheel_RR1', 'Wheel_RR2'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "vehicle_city_bus_electric_2026",
+      "name": "Vehicle_City_Bus_Electric_2026",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Vehicle_City_Bus_Electric_2026/Vehicle_City_Bus_Electric_2026.fbx",
+        "glb": "models/Vehicle_City_Bus_Electric_2026/Vehicle_City_Bus_Electric_2026.glb",
+        "textures_dir": "models/Vehicle_City_Bus_Electric_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.0,
+        "depth": 10.46,
+        "height": 3.17
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (3.00x10.46x3.17m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z."
+    },
+    {
+      "id": "vehicle_tow_truck_2026",
+      "name": "Vehicle_Tow_Truck_2026",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Vehicle_Tow_Truck_2026/Vehicle_Tow_Truck_2026.fbx",
+        "glb": "models/Vehicle_Tow_Truck_2026/Vehicle_Tow_Truck_2026.glb",
+        "textures_dir": "models/Vehicle_Tow_Truck_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.58,
+        "depth": 5.78,
+        "height": 2.889
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.58x5.78x2.89m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z."
+    },
+    {
+      "id": "vehicle_tractor_modern",
+      "name": "Vehicle_Tractor_Modern",
+      "category": "vehicle_land",
+      "paths": {
+        "fbx": "models/Vehicle_Tractor_Modern/Vehicle_Tractor_Modern.fbx",
+        "glb": "models/Vehicle_Tractor_Modern/Vehicle_Tractor_Modern.glb",
+        "textures_dir": "models/Vehicle_Tractor_Modern/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.423,
+        "depth": 4.17,
+        "height": 3.01
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "swappable_textures": [
+        "models/Vehicle_Tractor_Modern/textures/Vehicle_Tractor_Modern_Paint_CoralPink.png",
+        "models/Vehicle_Tractor_Modern/textures/Vehicle_Tractor_Modern_Paint_MidnightBlack.png",
+        "models/Vehicle_Tractor_Modern/textures/Vehicle_Tractor_Modern_Paint_PearlWhite.png",
+        "models/Vehicle_Tractor_Modern/textures/Vehicle_Tractor_Modern_Paint_RoyalPurple.png",
+        "models/Vehicle_Tractor_Modern/textures/Vehicle_Tractor_Modern_Paint_SolarYellow.png",
+        "models/Vehicle_Tractor_Modern/textures/Vehicle_Tractor_Modern_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place wheels directly on asphalt (Z=0.20m) or ground (Z=0), forward is +Y (2.42x4.17x3.01m). Rotate ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] around local X axis proportional to wheel travel; steer front wheels on local Z. Swap albedo texture with any of 6 *_Paint_*.png color variants."
+    },
+    {
+      "id": "villa_miami_pastel_coral",
+      "name": "Villa_Miami_Pastel_Coral",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Villa_Miami_Pastel_Coral/Villa_Miami_Pastel_Coral.fbx",
+        "glb": "models/Villa_Miami_Pastel_Coral/Villa_Miami_Pastel_Coral.glb",
+        "textures_dir": "models/Villa_Miami_Pastel_Coral/textures"
+      },
+      "dimensions_meters": {
+        "width": 21.393,
+        "depth": 17.4,
+        "height": 10.21
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (21.4x17.4x10.2m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "villa_modern_fence_gate_4m",
+      "name": "Villa_Modern_Fence_Gate_4m",
+      "category": "road",
+      "paths": {
+        "fbx": "models/Villa_Modern_Fence_Gate_4m/Villa_Modern_Fence_Gate_4m.fbx",
+        "glb": "models/Villa_Modern_Fence_Gate_4m/Villa_Modern_Fence_Gate_4m.glb",
+        "textures_dir": "models/Villa_Modern_Fence_Gate_4m/textures"
+      },
+      "dimensions_meters": {
+        "width": 4.0,
+        "depth": 0.72,
+        "height": 2.29
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "Snap cleanly to 4x4m modular sidewalk/fence grid (pivot at bottom center Z=0, 4.0x0.7m). Top surface aligns with street curbs."
+    },
+    {
+      "id": "villa_ocean_glass_2026",
+      "name": "Villa_Ocean_Glass_2026",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Villa_Ocean_Glass_2026/Villa_Ocean_Glass_2026.fbx",
+        "glb": "models/Villa_Ocean_Glass_2026/Villa_Ocean_Glass_2026.glb",
+        "textures_dir": "models/Villa_Ocean_Glass_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 22.793,
+        "depth": 18.0,
+        "height": 9.502
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (22.8x18.0x9.5m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "villa_pool_mansion",
+      "name": "Villa_Pool_Mansion",
+      "category": "building",
+      "paths": {
+        "fbx": "models/Villa_Pool_Mansion/Villa_Pool_Mansion.fbx",
+        "glb": "models/Villa_Pool_Mansion/Villa_Pool_Mansion.glb",
+        "textures_dir": "models/Villa_Pool_Mansion/textures"
+      },
+      "dimensions_meters": {
+        "width": 23.218,
+        "depth": 19.175,
+        "height": 9.266
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [],
+      "vibe_prompt_hint": "City block structure (23.2x19.2x9.3m), main facade/signage faces -Y toward street. Place on urban lot (Z=0 or Z=0.25m sidewalk)."
+    },
+    {
+      "id": "water_jetski_neon_2026",
+      "name": "Water_JetSki_Neon_2026",
+      "category": "vehicle_sea",
+      "paths": {
+        "fbx": "models/Water_JetSki_Neon_2026/Water_JetSki_Neon_2026.fbx",
+        "glb": "models/Water_JetSki_Neon_2026/Water_JetSki_Neon_2026.glb",
+        "textures_dir": "models/Water_JetSki_Neon_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 1.16,
+        "depth": 3.33,
+        "height": 1.101
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [],
+      "swappable_textures": [
+        "models/Water_JetSki_Neon_2026/textures/Water_JetSki_Neon_2026_Paint_CoralPink.png",
+        "models/Water_JetSki_Neon_2026/textures/Water_JetSki_Neon_2026_Paint_MidnightBlack.png",
+        "models/Water_JetSki_Neon_2026/textures/Water_JetSki_Neon_2026_Paint_PearlWhite.png",
+        "models/Water_JetSki_Neon_2026/textures/Water_JetSki_Neon_2026_Paint_RoyalPurple.png",
+        "models/Water_JetSki_Neon_2026/textures/Water_JetSki_Neon_2026_Paint_SolarYellow.png",
+        "models/Water_JetSki_Neon_2026/textures/Water_JetSki_Neon_2026_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place on ocean/canal water plane around Z=0.04m, forward +Y (1.16x3.33x1.10m). Watercraft floats cleanly at water plane Z=0.04m."
+    },
+    {
+      "id": "water_luxury_catamaran",
+      "name": "Water_Luxury_Catamaran",
+      "category": "vehicle_sea",
+      "paths": {
+        "fbx": "models/Water_Luxury_Catamaran/Water_Luxury_Catamaran.fbx",
+        "glb": "models/Water_Luxury_Catamaran/Water_Luxury_Catamaran.glb",
+        "textures_dir": "models/Water_Luxury_Catamaran/textures"
+      },
+      "dimensions_meters": {
+        "width": 4.174,
+        "depth": 9.16,
+        "height": 6.16
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Propeller_L",
+        "Propeller_R",
+        "Rudder_L",
+        "Rudder_R"
+      ],
+      "swappable_textures": [
+        "models/Water_Luxury_Catamaran/textures/Water_Luxury_Catamaran_Paint_CoralPink.png",
+        "models/Water_Luxury_Catamaran/textures/Water_Luxury_Catamaran_Paint_MidnightBlack.png",
+        "models/Water_Luxury_Catamaran/textures/Water_Luxury_Catamaran_Paint_PearlWhite.png",
+        "models/Water_Luxury_Catamaran/textures/Water_Luxury_Catamaran_Paint_RoyalPurple.png",
+        "models/Water_Luxury_Catamaran/textures/Water_Luxury_Catamaran_Paint_SolarYellow.png",
+        "models/Water_Luxury_Catamaran/textures/Water_Luxury_Catamaran_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place on ocean/canal water plane around Z=0.04m, forward +Y (4.17x9.16x6.16m). Animate ['Propeller_L', 'Propeller_R', 'Rudder_L', 'Rudder_R'] (spin Propeller*/Fan_Blade on local Y, steer Rudder_* on local Z)."
+    },
+    {
+      "id": "water_luxury_yacht_2026",
+      "name": "Water_Luxury_Yacht_2026",
+      "category": "vehicle_sea",
+      "paths": {
+        "fbx": "models/Water_Luxury_Yacht_2026/Water_Luxury_Yacht_2026.fbx",
+        "glb": "models/Water_Luxury_Yacht_2026/Water_Luxury_Yacht_2026.glb",
+        "textures_dir": "models/Water_Luxury_Yacht_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 3.101,
+        "depth": 10.275,
+        "height": 4.27
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Propeller_L",
+        "Propeller_R",
+        "Rudder_L",
+        "Rudder_R"
+      ],
+      "swappable_textures": [
+        "models/Water_Luxury_Yacht_2026/textures/Water_Luxury_Yacht_2026_Paint_CoralPink.png",
+        "models/Water_Luxury_Yacht_2026/textures/Water_Luxury_Yacht_2026_Paint_MidnightBlack.png",
+        "models/Water_Luxury_Yacht_2026/textures/Water_Luxury_Yacht_2026_Paint_PearlWhite.png",
+        "models/Water_Luxury_Yacht_2026/textures/Water_Luxury_Yacht_2026_Paint_RoyalPurple.png",
+        "models/Water_Luxury_Yacht_2026/textures/Water_Luxury_Yacht_2026_Paint_SolarYellow.png",
+        "models/Water_Luxury_Yacht_2026/textures/Water_Luxury_Yacht_2026_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place on ocean/canal water plane around Z=0.04m, forward +Y (3.10x10.28x4.27m). Animate ['Propeller_L', 'Propeller_R', 'Rudder_L', 'Rudder_R'] (spin Propeller*/Fan_Blade on local Y, steer Rudder_* on local Z)."
+    },
+    {
+      "id": "water_speedboat_racing",
+      "name": "Water_Speedboat_Racing",
+      "category": "vehicle_sea",
+      "paths": {
+        "fbx": "models/Water_Speedboat_Racing/Water_Speedboat_Racing.fbx",
+        "glb": "models/Water_Speedboat_Racing/Water_Speedboat_Racing.glb",
+        "textures_dir": "models/Water_Speedboat_Racing/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.224,
+        "depth": 7.66,
+        "height": 1.352
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Propeller_L",
+        "Propeller_R"
+      ],
+      "swappable_textures": [
+        "models/Water_Speedboat_Racing/textures/Water_Speedboat_Racing_Paint_CoralPink.png",
+        "models/Water_Speedboat_Racing/textures/Water_Speedboat_Racing_Paint_MidnightBlack.png",
+        "models/Water_Speedboat_Racing/textures/Water_Speedboat_Racing_Paint_PearlWhite.png",
+        "models/Water_Speedboat_Racing/textures/Water_Speedboat_Racing_Paint_RoyalPurple.png",
+        "models/Water_Speedboat_Racing/textures/Water_Speedboat_Racing_Paint_SolarYellow.png",
+        "models/Water_Speedboat_Racing/textures/Water_Speedboat_Racing_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place on ocean/canal water plane around Z=0.04m, forward +Y (2.22x7.66x1.35m). Animate ['Propeller_L', 'Propeller_R'] (spin Propeller*/Fan_Blade on local Y, steer Rudder_* on local Z)."
+    },
+    {
+      "id": "water_swamp_airboat_2026",
+      "name": "Water_Swamp_Airboat_2026",
+      "category": "vehicle_sea",
+      "paths": {
+        "fbx": "models/Water_Swamp_Airboat_2026/Water_Swamp_Airboat_2026.fbx",
+        "glb": "models/Water_Swamp_Airboat_2026/Water_Swamp_Airboat_2026.glb",
+        "textures_dir": "models/Water_Swamp_Airboat_2026/textures"
+      },
+      "dimensions_meters": {
+        "width": 2.12,
+        "depth": 4.63,
+        "height": 2.54
+      },
+      "pivot": "bottom_center_z0",
+      "forward_axis": "+Y",
+      "animated_parts": [
+        "Fan_Blade"
+      ],
+      "swappable_textures": [
+        "models/Water_Swamp_Airboat_2026/textures/Water_Swamp_Airboat_2026_Paint_CoralPink.png",
+        "models/Water_Swamp_Airboat_2026/textures/Water_Swamp_Airboat_2026_Paint_MidnightBlack.png",
+        "models/Water_Swamp_Airboat_2026/textures/Water_Swamp_Airboat_2026_Paint_PearlWhite.png",
+        "models/Water_Swamp_Airboat_2026/textures/Water_Swamp_Airboat_2026_Paint_RoyalPurple.png",
+        "models/Water_Swamp_Airboat_2026/textures/Water_Swamp_Airboat_2026_Paint_SolarYellow.png",
+        "models/Water_Swamp_Airboat_2026/textures/Water_Swamp_Airboat_2026_Paint_ViceCyan.png"
+      ],
+      "vibe_prompt_hint": "Place on ocean/canal water plane around Z=0.04m, forward +Y (2.12x4.63x2.54m). Animate ['Fan_Blade'] (spin Propeller*/Fan_Blade on local Y, steer Rudder_* on local Z)."
+    }
+  ]
+}
