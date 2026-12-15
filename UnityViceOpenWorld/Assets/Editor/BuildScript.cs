@@ -444,14 +444,14 @@ public static class BuildScript
         if (rt.akihabaraPrefab != null)
         {
             Vector3[] jpOffsets = {
-                new Vector3(0f, 0.05f, 0f),
-                new Vector3(-165f, 0.05f, 0f),
-                new Vector3(0f, 0.05f, 165f),
-                new Vector3(-165f, 0.05f, 165f),
-                new Vector3(0f, 0.05f, -165f),
-                new Vector3(-165f, 0.05f, -165f)
+                new Vector3(-95f, 0.05f, 55f),
+                new Vector3(115f, 0.05f, 55f),
+                new Vector3(-95f, 0.05f, -145f),
+                new Vector3(115f, 0.05f, -145f),
+                new Vector3(-95f, 0.05f, 255f),
+                new Vector3(115f, 0.05f, 255f)
             };
-            float[] jpYaws = { 0f, 90f, 180f, 270f, 90f, 0f };
+            float[] jpYaws = { 0f, 180f, 90f, 270f, 0f, 180f };
             for (int ji = 0; ji < jpOffsets.Length; ji++)
             {
                 PlaceAsset(rt.akihabaraPrefab, world.transform, center + jpOffsets[ji], Quaternion.Euler(0f, jpYaws[ji], 0f), Vector3.one * 1.15f);
