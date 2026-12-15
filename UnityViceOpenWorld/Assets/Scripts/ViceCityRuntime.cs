@@ -2321,6 +2321,12 @@ namespace ViceOpenWorld
             if (rends.Length == 0) { foreach (var c in cols) c.enabled = true; return; }
             Bounds b = rends[0].bounds;
             foreach (var r in rends) b.Encapsulate(r.bounds);
+            if (b.size.y > Mathf.Max(b.size.x, b.size.z) * 1.15f)
+            {
+                go.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+                b = rends[0].bounds;
+                foreach (var r in rends) b.Encapsulate(r.bounds);
+            }
             float maxDim = Mathf.Max(b.size.x, b.size.z);
             if (maxDim > 0.001f)
             {

@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
@@ -205,12 +205,10 @@ public static class BuildScript
         rt.luciaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Michelle.glb");
         rt.soldierPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Soldier.glb");
         rt.ferrariPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/ferrari.glb");
-        rt.hypercarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Car_2026_Hypercar/Car_2026_Hypercar.fbx")
-            ?? AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Hypercar Celestia/Prefab/Hypercar Celestia col.prefab");
+        rt.hypercarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Hypercar Celestia/Prefab/Hypercar Celestia col.prefab");
         rt.classicCarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/1950s Classic Car #6 Variant/URP/Prefabs/1950sClassicCar#6.prefab");
         rt.heliPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Low Poly Helicopters Pack Free/Prefabs/Heli_1.prefab");
-        rt.heli2Prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Air_VIP_Luxury_Helicopter/Air_VIP_Luxury_Helicopter.fbx")
-            ?? AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Low Poly Helicopters Pack Free/Prefabs/Heli_2.prefab");
+        rt.heli2Prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Low Poly Helicopters Pack Free/Prefabs/Heli_2.prefab");
         rt.motoPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/MotorcyclePack_/MotorcyclePack_SRP_Build_/Prefab/SuperMotors_1_.prefab");
         rt.allBikePrefabs = new[]
         {
@@ -227,10 +225,10 @@ public static class BuildScript
         rt.futuristicCarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ithappy/Cartoon_City_Free/Prefabs/Cars/Futuristic_Car_1.prefab");
         rt.cityCarPrefabs = new[]
         {
-            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Car_2026_Convertible_GT/Car_2026_Convertible_GT.fbx"),
-            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Car_2026_Cyber_Pickup/Car_2026_Cyber_Pickup.fbx"),
-            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Car_2026_JDM_Drift_Coupe/Car_2026_JDM_Drift_Coupe.fbx"),
-            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Car_2026_Modern_Muscle/Car_2026_Modern_Muscle.fbx")
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ZRNAssets/Cars/Models/Car_Hatchback_01.fbx"),
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ZRNAssets/Cars/Models/Car_Kei_01.fbx"),
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ZRNAssets/Cars/Models/Car_Sedan_02.fbx"),
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ZRNAssets/Cars/Models/Car_TAXI_02.fbx")
         };
         rt.cityBuildingPrefabs = new[]
         {
@@ -263,8 +261,7 @@ public static class BuildScript
         rt.daySkybox = AssetDatabase.LoadAssetAtPath<Material>("Assets/ZRNAssets/Skyboxes/Sunny1 Skybox.mat");
         rt.nightSkybox = AssetDatabase.LoadAssetAtPath<Material>("Assets/ZRNAssets/Skyboxes/StarryNight Skybox.mat");
         rt.fireVfxPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Vefects/Free Fire VFX URP/Particles/VFX_Fire_01_Big.prefab");
-        rt.otakuTaxiPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Car_2026_City_Taxi/Car_2026_City_Taxi.fbx")
-            ?? AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ZRNAssets/Cars/Models/Car_TAXI_01.fbx");
+        rt.otakuTaxiPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ZRNAssets/Cars/Models/Car_TAXI_01.fbx");
         rt.otakuSedanPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ZRNAssets/Cars/Models/Car_Sedan_01.fbx");
         rt.akihabaraPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ZRNAssets/005339_08932_25_14/Models/PQ_Remake_AKIHABARA.fbx");
         rt.rickshawPrefabs = new[]
@@ -280,13 +277,11 @@ public static class BuildScript
             AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Polyeler/Simple Train Pack/Prefabs/Train/Train_Type A.prefab"),
             AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Polyeler/Simple Train Pack/Prefabs/Train/Train_Type B.prefab")
         };
-        rt.policeCarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Gov_Police_Interceptor_2026/Gov_Police_Interceptor_2026.fbx")
-            ?? AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Police Car & Helicopter/Prefabs/Interceptor.prefab");
-        rt.policeHeliPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Air_Police_Helicopter_2026/Air_Police_Helicopter_2026.fbx")
-            ?? AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Police Car & Helicopter/Prefabs/Helicopter.prefab");
-        rt.viceSeaplanePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Air_Vice_Seaplane_2026/Air_Vice_Seaplane_2026.fbx");
-        rt.viceBusPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Vehicle_City_Bus_Electric_2026/Vehicle_City_Bus_Electric_2026.fbx");
-        rt.viceBoatPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Water_Speedboat_Racing/Water_Speedboat_Racing.fbx");
+        rt.policeCarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Police Car & Helicopter/Prefabs/Interceptor.prefab");
+        rt.policeHeliPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Police Car & Helicopter/Prefabs/Helicopter.prefab");
+        rt.viceSeaplanePrefab = null;
+        rt.viceBusPrefab = null;
+        rt.viceBoatPrefab = null;
         rt.gunPrefabs = new[]
         {
             AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Low Poly Guns/Models/Guns/pistol1/pistol1.fbx"),
@@ -440,21 +435,24 @@ public static class BuildScript
             }
         }
 
-        // Tile Japan City (PQ_Remake_AKIHABARA) across the entire city map!
+        // Tile Enlarged Japan City (PQ_Remake_AKIHABARA) & its roads across the entire map!
         if (rt.akihabaraPrefab != null)
         {
             Vector3[] jpOffsets = {
-                new Vector3(-95f, 0.05f, 55f),
-                new Vector3(115f, 0.05f, 55f),
-                new Vector3(-95f, 0.05f, -145f),
-                new Vector3(115f, 0.05f, -145f),
-                new Vector3(-95f, 0.05f, 255f),
-                new Vector3(115f, 0.05f, 255f)
+                new Vector3(-115f, 0.05f, 70f),
+                new Vector3(135f, 0.05f, 70f),
+                new Vector3(-115f, 0.05f, -180f),
+                new Vector3(135f, 0.05f, -180f),
+                new Vector3(-115f, 0.05f, 320f),
+                new Vector3(135f, 0.05f, 320f),
+                new Vector3(-340f, 0.05f, 70f),
+                new Vector3(-340f, 0.05f, -180f),
+                new Vector3(-340f, 0.05f, 320f)
             };
-            float[] jpYaws = { 0f, 180f, 90f, 270f, 0f, 180f };
+            float[] jpYaws = { 0f, 180f, 90f, 270f, 0f, 180f, 90f, 0f, 270f };
             for (int ji = 0; ji < jpOffsets.Length; ji++)
             {
-                PlaceAsset(rt.akihabaraPrefab, world.transform, center + jpOffsets[ji], Quaternion.Euler(0f, jpYaws[ji], 0f), Vector3.one * 1.15f);
+                PlaceAsset(rt.akihabaraPrefab, world.transform, center + jpOffsets[ji], Quaternion.Euler(0f, jpYaws[ji], 0f), Vector3.one * 2.25f);
             }
         }
 
@@ -492,17 +490,17 @@ public static class BuildScript
             st.transform.position = new Vector3(railX, baseY, center.z + stZ[si]);
             if (stPlatformPrefab != null)
             {
-                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(-7.8f, 0f, 0f), Quaternion.identity, new Vector3(1.2f, 1f, 2.2f));
-                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(7.8f, 0f, 0f), Quaternion.Euler(0, 180f, 0), new Vector3(1.2f, 1f, 2.2f));
-                PlaceAsset(stShelterPrefab, st.transform, new Vector3(-8.5f, 1.05f, 0f), Quaternion.identity, Vector3.one * 1.3f);
-                PlaceAsset(stShelterPrefab, st.transform, new Vector3(8.5f, 1.05f, 0f), Quaternion.Euler(0, 180f, 0), Vector3.one * 1.3f);
-                PlaceAsset(stSignFramePrefab, st.transform, new Vector3(0f, 1.1f, -12f), Quaternion.identity, Vector3.one * 1.4f);
-                PlaceAsset(stBenchPrefab, st.transform, new Vector3(-8.2f, 1.05f, -5f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.2f);
-                PlaceAsset(stBenchPrefab, st.transform, new Vector3(8.2f, 1.05f, 5f), Quaternion.Euler(0, -90f, 0), Vector3.one * 1.2f);
-                PlaceAsset(stTicketPrefab, st.transform, new Vector3(-9.5f, 1.05f, 9f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.2f);
-                PlaceAsset(stClockPrefab, st.transform, new Vector3(-7.5f, 4.2f, 0f), Quaternion.identity, Vector3.one * 1.3f);
-                PlaceAsset(stSignalPrefab, st.transform, new Vector3(4.8f, 0.2f, -19f), Quaternion.identity, Vector3.one * 1.3f);
-                PlaceAsset(stLampPrefab, st.transform, new Vector3(-7.5f, 1.05f, 14f), Quaternion.identity, Vector3.one * 1.2f);
+                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(-9.5f, 0f, 0f), Quaternion.identity, new Vector3(1.65f, 1.35f, 2.8f));
+                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(9.5f, 0f, 0f), Quaternion.Euler(0, 180f, 0), new Vector3(1.65f, 1.35f, 2.8f));
+                PlaceAsset(stShelterPrefab, st.transform, new Vector3(-10.2f, 1.4f, 0f), Quaternion.identity, Vector3.one * 1.75f);
+                PlaceAsset(stShelterPrefab, st.transform, new Vector3(10.2f, 1.4f, 0f), Quaternion.Euler(0, 180f, 0), Vector3.one * 1.75f);
+                PlaceAsset(stSignFramePrefab, st.transform, new Vector3(0f, 1.4f, -14f), Quaternion.identity, Vector3.one * 1.8f);
+                PlaceAsset(stBenchPrefab, st.transform, new Vector3(-9.8f, 1.4f, -6f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.6f);
+                PlaceAsset(stBenchPrefab, st.transform, new Vector3(9.8f, 1.4f, 6f), Quaternion.Euler(0, -90f, 0), Vector3.one * 1.6f);
+                PlaceAsset(stTicketPrefab, st.transform, new Vector3(-11.2f, 1.4f, 10f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.6f);
+                PlaceAsset(stClockPrefab, st.transform, new Vector3(-9.0f, 5.2f, 0f), Quaternion.identity, Vector3.one * 1.75f);
+                PlaceAsset(stSignalPrefab, st.transform, new Vector3(5.6f, 0.25f, -22f), Quaternion.identity, Vector3.one * 1.75f);
+                PlaceAsset(stLampPrefab, st.transform, new Vector3(-9.0f, 1.4f, 16f), Quaternion.identity, Vector3.one * 1.65f);
             }
             var signGo = new GameObject("Sign_" + stNames[si]);
             signGo.transform.SetParent(st.transform, false);
