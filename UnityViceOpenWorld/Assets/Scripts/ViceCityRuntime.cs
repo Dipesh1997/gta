@@ -1432,8 +1432,8 @@ namespace ViceOpenWorld
                     }
                 }
 
-                // Entry Asset House in Vacant Green Area (fully roamable!) & Opening Door
-                Vector3 housePos = playerSpawnPos + new Vector3(-28f, 0.05f, -14f);
+                // Entry Asset House right on Vice City Boulevard & Spawn directly in Vice City Center!
+                Vector3 housePos = playerSpawnPos + new Vector3(-14f, 0.05f, -4f);
                 if (entryHousePrefab != null)
                 {
                     var house = Instantiate(entryHousePrefab, housePos, Quaternion.Euler(0, 90f, 0));
@@ -1454,7 +1454,7 @@ namespace ViceOpenWorld
                 // Spawn 3D Armor Plate Pickups from Battle Royale UI asset pack
                 if (armourPlatePrefab != null)
                 {
-                    Vector3[] apPos = { playerSpawnPos + new Vector3(-18f, 0.9f, -10f), playerSpawnPos + new Vector3(6.5f, 0.9f, 14f) };
+                    Vector3[] apPos = { playerSpawnPos + new Vector3(-6f, 0.9f, 2f), playerSpawnPos + new Vector3(6.5f, 0.9f, 14f) };
                     foreach (var p in apPos)
                     {
                         var ap = Instantiate(armourPlatePrefab, p, Quaternion.identity);
@@ -1489,8 +1489,8 @@ namespace ViceOpenWorld
                     }
                 }
 
-                // Spawn Player (Jason / Lucia) inside roamable green-area house doorway (gun appears when equipped!)
-                player = CreateDetailedPlayer(housePos + new Vector3(3.5f, 0.1f, 0.5f));
+                // Spawn Player (Jason / Lucia) jumping straight into Vice City 2026 Boulevard!
+                player = CreateDetailedPlayer(playerSpawnPos + new Vector3(-6.5f, 0.1f, -2f));
 
                 // Don't flood spawn with dozens of parked cars: place 1 starter Auto Rickshaw + 1 Superbike nearby,
                 // and spawn NPCs driving different vehicles on the roads that the player can punch/stop & steal!

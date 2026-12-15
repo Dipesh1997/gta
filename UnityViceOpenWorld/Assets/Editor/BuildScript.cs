@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
@@ -508,30 +508,30 @@ public static class BuildScript
 
         GameObject[] vcCityGrid = { vcTowerPink, vcTowerCyber, vcCondo, vcApt, vcHotel, vcNightclub, vcCasino, vcShowroom, vcMarket, vcMansion, vcVillaCoral, vcVillaGlass, vcHouseMod };
         int bi = 0;
-        float[] bx = { -220f, -155f, -95f, 35f, 88f, 145f };
-        float[] bz = { -220f, -145f, -70f, 35f, 105f, 195f };
+        float[] bx = { -250f, -175f, -105f, 34f, 95f, 155f };
+        float[] bz = { -260f, -180f, -95f, -24f, 34f, 105f, 195f, 275f };
         foreach (float dx in bx)
         {
             foreach (float dz in bz)
             {
-                if (Mathf.Abs(dx) < 35f && Mathf.Abs(dz) < 35f) continue;
+                if (Mathf.Abs(dx) < 30f && Mathf.Abs(dz) < 30f) continue;
                 if (Mathf.Abs(dx + 42f) < 26f) continue;
                 var pf = vcCityGrid[bi % vcCityGrid.Length];
-                PlaceAsset(pf, world.transform, new Vector3(center.x + dx, baseY + 0.05f, center.z + dz), Quaternion.Euler(0f, (bi % 4) * 90f, 0f), Vector3.one);
-                PlaceAsset(bi % 3 == 0 ? vcPalm : (bi % 3 == 1 ? vcJacaranda : vcBanyan), world.transform, new Vector3(center.x + dx + 14f, baseY + 0.05f, center.z + dz + 12f), Quaternion.identity, Vector3.one);
+                PlaceAsset(pf, world.transform, new Vector3(center.x + dx, baseY + 0.05f, center.z + dz), Quaternion.Euler(0f, (bi % 4) * 90f, 0f), Vector3.one * 2.35f);
+                PlaceAsset(bi % 3 == 0 ? vcPalm : (bi % 3 == 1 ? vcJacaranda : vcBanyan), world.transform, new Vector3(center.x + dx + 18f, baseY + 0.05f, center.z + dz + 16f), Quaternion.identity, Vector3.one * 1.95f);
                 bi++;
             }
         }
-        PlaceAsset(vcBank, world.transform, new Vector3(center.x + 28f, baseY + 0.05f, center.z + 24f), Quaternion.Euler(0, -90f, 0), Vector3.one);
-        PlaceAsset(vcPoliceHQ, world.transform, new Vector3(center.x - 108f, baseY + 0.05f, center.z - 55f), Quaternion.Euler(0, 90f, 0), Vector3.one);
-        PlaceAsset(vcHospital, world.transform, new Vector3(center.x - 108f, baseY + 0.05f, center.z + 45f), Quaternion.Euler(0, 90f, 0), Vector3.one);
-        PlaceAsset(vcLifeguard, world.transform, new Vector3(center.x + 265f, baseY + 0.05f, center.z + 15f), Quaternion.Euler(0, -90f, 0), Vector3.one);
-        PlaceAsset(vcTikiBar, world.transform, new Vector3(center.x + 250f, baseY + 0.05f, center.z - 35f), Quaternion.Euler(0, -90f, 0), Vector3.one);
-        PlaceAsset(vcCabana, world.transform, new Vector3(center.x + 255f, baseY + 0.05f, center.z + 65f), Quaternion.Euler(0, -90f, 0), Vector3.one);
-        PlaceAsset(vcYacht, world.transform, new Vector3(center.x + 395f, baseY - 0.1f, center.z + 40f), Quaternion.Euler(0, 20f, 0), Vector3.one);
-        PlaceAsset(vcCatamaran, world.transform, new Vector3(center.x + 385f, baseY - 0.1f, center.z - 55f), Quaternion.Euler(0, -15f, 0), Vector3.one);
-        for (float dz = -240f; dz <= 240f; dz += 45f)
-            PlaceAsset(vcPalm, world.transform, new Vector3(center.x + 225f, baseY + 0.05f, center.z + dz), Quaternion.identity, Vector3.one);
+        PlaceAsset(vcBank, world.transform, new Vector3(center.x + 26f, baseY + 0.05f, center.z + 24f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.35f);
+        PlaceAsset(vcPoliceHQ, world.transform, new Vector3(center.x - 108f, baseY + 0.05f, center.z - 55f), Quaternion.Euler(0, 90f, 0), Vector3.one * 2.3f);
+        PlaceAsset(vcHospital, world.transform, new Vector3(center.x - 108f, baseY + 0.05f, center.z + 45f), Quaternion.Euler(0, 90f, 0), Vector3.one * 2.3f);
+        PlaceAsset(vcLifeguard, world.transform, new Vector3(center.x + 265f, baseY + 0.05f, center.z + 15f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.0f);
+        PlaceAsset(vcTikiBar, world.transform, new Vector3(center.x + 250f, baseY + 0.05f, center.z - 35f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.0f);
+        PlaceAsset(vcCabana, world.transform, new Vector3(center.x + 255f, baseY + 0.05f, center.z + 65f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.0f);
+        PlaceAsset(vcYacht, world.transform, new Vector3(center.x + 395f, baseY - 0.1f, center.z + 40f), Quaternion.Euler(0, 20f, 0), Vector3.one * 2.2f);
+        PlaceAsset(vcCatamaran, world.transform, new Vector3(center.x + 385f, baseY - 0.1f, center.z - 55f), Quaternion.Euler(0, -15f, 0), Vector3.one * 2.2f);
+        for (float dz = -280f; dz <= 280f; dz += 42f)
+            PlaceAsset(vcPalm, world.transform, new Vector3(center.x + 225f, baseY + 0.05f, center.z + dz), Quaternion.identity, Vector3.one * 2.1f);
         // Potholes scattered along Mumbai roads + Zebra Crosswalks
         for (int ph = 0; ph < 18; ph++)
         {
