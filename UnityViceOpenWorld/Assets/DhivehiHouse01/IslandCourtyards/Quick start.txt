@@ -1,0 +1,9 @@
+Island courtyards
+
+Open IslandCourtyards.unity and press Play. Select a setup, rotate the view, or zoom for details. Drag any of the named prefabs from Prefabs into your own scene. Each arrangement keeps links to its component models.
+
+Shaded reading corner — A veranda bench, slatted privacy screen and planted pot form a sheltered seat.
+Open courtyard entrance — Two illuminated posts frame a welcoming threshold with a coir mat.
+Outdoor wash corner — A garden washbasin, rain tank and utility cabinet share a service courtyard.
+House and veranda — See the full house with courtyard seating, gateposts and coir mat.
+Working garden gate — Open the slatted leaf on its hinge. The posts stay planted and the centre becomes passable.

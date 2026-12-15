@@ -1,0 +1,17 @@
+{
+  "name": "Certainity.CourtyardGarden.HDRP",
+  "references": [
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.HighDefinition.Runtime"
+  ],
+  "defineConstraints": [
+    "GARDEN_HAS_HDRP"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.render-pipelines.high-definition",
+      "expression": "10.0.0",
+      "define": "GARDEN_HAS_HDRP"
+    }
+  ]
+}

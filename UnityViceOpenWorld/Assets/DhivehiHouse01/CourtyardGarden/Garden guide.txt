@@ -1,0 +1,5 @@
+Courtyard Garden | Dhivehi House 01 v1.5.0 local preview
+
+Open CourtyardGarden/Demo/Courtyard Garden and press Play. Take a care card at the house. Measure the requested water at the rain tank in 250 mL steps, take the can to the bench, select the plant and pour. You can correct the amount or inspect the six tools and plants during a round. After watering the seed tray, use Plant next pair to set six basil starts with the trowel. After three plants, choose New care cards to change the visit. The amounts are game objectives.
+
+Drag the dressed Courtyard nursery prefab into an exterior scene or place the six individual items yourself. A separate basil transplant and fully planted propagation tray are also included. The transplant uses the potted basil foliage and stem as a smaller plant. One Unity unit equals one metre. Each model has a ground pivot, a collision mesh and three geometric LODs. The source OBJ and MTL files ship in Source. Built-in and HDRP use the native material selection already used by the house pack. Existing Island Tea and courtyard scenes are included.

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e853d733c63ac5c47a460931d806118f
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 192249
+  packageName: Dhivehi House 01
+  packageVersion: 1.5.0
+  assetPath: Assets/DhivehiHouse01/CourtyardGarden/PipelineSupport/GardenLighting/Certainity.CourtyardGarden.HDRP.asmdef
+  uploadId: 1067346

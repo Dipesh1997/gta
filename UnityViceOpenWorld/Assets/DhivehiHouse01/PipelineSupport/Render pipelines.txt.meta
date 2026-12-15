@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 148311cefef95bdd96450430c92e7e35
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 192249
+  packageName: Dhivehi House 01
+  packageVersion: 1.5.0
+  assetPath: Assets/DhivehiHouse01/PipelineSupport/Render pipelines.txt
+  uploadId: 1067346

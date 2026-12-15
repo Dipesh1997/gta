@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 375c10dec7395fc993675a777f029b84
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 192249
+  packageName: Dhivehi House 01
+  packageVersion: 1.5.0
+  assetPath: Assets/DhivehiHouse01/CourtyardGarden/PipelineSupport/Editor/PackMaterialProfiles.cs
+  uploadId: 1067346

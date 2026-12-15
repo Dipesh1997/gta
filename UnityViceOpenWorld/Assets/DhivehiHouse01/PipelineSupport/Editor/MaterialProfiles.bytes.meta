@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e23f1ddc9b9e5143aa84f0751c6e87f2
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 192249
+  packageName: Dhivehi House 01
+  packageVersion: 1.5.0
+  assetPath: Assets/DhivehiHouse01/PipelineSupport/Editor/MaterialProfiles.bytes
+  uploadId: 1067346

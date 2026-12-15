@@ -1,0 +1,7 @@
+Island Tea | Dhivehi House 01 v1.4.0 preview
+
+Open IslandTea.unity or choose Tools > Certainity > Dhivehi House > Open Island Tea. Press Play and select Set the table. Read each guest request, choose cups, snacks and the tray, then serve. Adjust an incomplete setting and try again. Explore the five pieces shows four views per item. Return to the courtyard to resume the same visit. After the three visits, select Invite new visitors to draw a different round from nine guest profiles. Tour the courtyard opens four stops around the building.
+
+Drag a single object or Courtyard tea setting from IslandTea/Prefabs into your scene. One unit is one metre. The objects rest on their root pivot and use static colliders and three levels of mesh detail. The basket and handheld pieces use lighter collision meshes. Make the cups and accessories children of your own table for moving assemblies. Models have UVs and native Built-in and HDRP material finishes. The original exterior and courtyard showcase scenes are included. This is an exterior house and courtyard set.
+
+A serving tray seats two cups side by side. A third cup sits alongside on the table.
