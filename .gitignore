@@ -1,0 +1,26 @@
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+
+# Unity generated & build folders
+UnityViceOpenWorld/Library/
+UnityViceOpenWorld/Temp/
+UnityViceOpenWorld/Obj/
+UnityViceOpenWorld/Build/
+UnityViceOpenWorld/Builds/
+UnityViceOpenWorld/Logs/
+UnityViceOpenWorld/UserSettings/
+UnityViceOpenWorld/*.log
+UnityViceOpenWorld/*.csproj
+UnityViceOpenWorld/*.sln
+UnityViceOpenWorld/.vs/
+
+# Large archive zips & duplicate root extracted packs (already installed in UnityViceOpenWorld/Assets/ViceCity2026/)
+*.zip
+ViceCity2026_FBX_Pack_Part1/
+ViceCity2026_FBX_Pack_Part2/
+ViceCity2026_Swappable_Textures_Bonus/
