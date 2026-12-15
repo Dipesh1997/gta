@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
@@ -410,7 +410,7 @@ public static class BuildScript
             }
         }
 
-        // Pure ViceCity2026 Map (Cartoon City & Japan City excluded!)
+        // Pure Japan City Map (ZRNAssets Akihabara + Japanese_Station only! ViceCity2026 & Cartoon City excluded!)
         Shader urpLitShader = Shader.Find("Universal Render Pipeline/Lit");
         void PlaceAsset(GameObject prefab, Transform parent, Vector3 localPos, Quaternion localRot, Vector3 scale)
         {
@@ -440,7 +440,25 @@ public static class BuildScript
             }
         }
 
-        // ==================== MUMBAI WESTERN RAILWAY (BORIVALI TO CHURCHGATE) ====================
+        // Tile Japan City (PQ_Remake_AKIHABARA) across the entire city map!
+        if (rt.akihabaraPrefab != null)
+        {
+            Vector3[] jpOffsets = {
+                new Vector3(0f, 0.05f, 0f),
+                new Vector3(-165f, 0.05f, 0f),
+                new Vector3(0f, 0.05f, 165f),
+                new Vector3(-165f, 0.05f, 165f),
+                new Vector3(0f, 0.05f, -165f),
+                new Vector3(-165f, 0.05f, -165f)
+            };
+            float[] jpYaws = { 0f, 90f, 180f, 270f, 90f, 0f };
+            for (int ji = 0; ji < jpOffsets.Length; ji++)
+            {
+                PlaceAsset(rt.akihabaraPrefab, world.transform, center + jpOffsets[ji], Quaternion.Euler(0f, jpYaws[ji], 0f), Vector3.one * 1.15f);
+            }
+        }
+
+        // ==================== RAILWAY & JAPANESE STATION PREFABS ====================
         float railX = center.x - 42f;
         MakeBox("Mumbai_Rail_Ballast", new Vector3(railX, baseY + 0.06f, center.z), new Vector3(12f, 0.18f, 820f), sleeperMat);
         float[] trackOffsets = { -3.5f, -1.8f, 1.8f, 3.5f };
@@ -455,6 +473,16 @@ public static class BuildScript
             Object.DestroyImmediate(slp.GetComponent<Collider>());
             slp.GetComponent<Renderer>().sharedMaterial = sleeperMat;
         }
+
+        var stPlatformPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/Station_Platform.prefab");
+        var stShelterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Wooden_Shelter_Flat_01.prefab");
+        var stSignFramePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Overhead_Sign_Frame.prefab");
+        var stBenchPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Bench_01.prefab");
+        var stTicketPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Ticket_Machine.prefab");
+        var stClockPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Clock_01.prefab");
+        var stSignalPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Rail_signal_01.prefab");
+        var stLampPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Lamp_01.prefab");
+
         string[] stNames = { "BORIVALI", "ANDHERI", "BANDRA", "DADAR", "CHURCHGATE" };
         float[] stZ = { 340f, 170f, 45f, -150f, -340f };
         for (int si = 0; si < stNames.Length; si++)
@@ -462,16 +490,20 @@ public static class BuildScript
             var st = new GameObject("Station_" + stNames[si]);
             st.transform.SetParent(world.transform, false);
             st.transform.position = new Vector3(railX, baseY, center.z + stZ[si]);
-            var platL = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            platL.transform.SetParent(st.transform, false);
-            platL.transform.localPosition = new Vector3(-8.5f, 0.55f, 0);
-            platL.transform.localScale = new Vector3(4.8f, 1.1f, 36f);
-            platL.GetComponent<Renderer>().sharedMaterial = seaLinkMat;
-            var platR = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            platR.transform.SetParent(st.transform, false);
-            platR.transform.localPosition = new Vector3(8.5f, 0.55f, 0);
-            platR.transform.localScale = new Vector3(4.8f, 1.1f, 36f);
-            platR.GetComponent<Renderer>().sharedMaterial = seaLinkMat;
+            if (stPlatformPrefab != null)
+            {
+                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(-7.8f, 0f, 0f), Quaternion.identity, new Vector3(1.2f, 1f, 2.2f));
+                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(7.8f, 0f, 0f), Quaternion.Euler(0, 180f, 0), new Vector3(1.2f, 1f, 2.2f));
+                PlaceAsset(stShelterPrefab, st.transform, new Vector3(-8.5f, 1.05f, 0f), Quaternion.identity, Vector3.one * 1.3f);
+                PlaceAsset(stShelterPrefab, st.transform, new Vector3(8.5f, 1.05f, 0f), Quaternion.Euler(0, 180f, 0), Vector3.one * 1.3f);
+                PlaceAsset(stSignFramePrefab, st.transform, new Vector3(0f, 1.1f, -12f), Quaternion.identity, Vector3.one * 1.4f);
+                PlaceAsset(stBenchPrefab, st.transform, new Vector3(-8.2f, 1.05f, -5f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.2f);
+                PlaceAsset(stBenchPrefab, st.transform, new Vector3(8.2f, 1.05f, 5f), Quaternion.Euler(0, -90f, 0), Vector3.one * 1.2f);
+                PlaceAsset(stTicketPrefab, st.transform, new Vector3(-9.5f, 1.05f, 9f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.2f);
+                PlaceAsset(stClockPrefab, st.transform, new Vector3(-7.5f, 4.2f, 0f), Quaternion.identity, Vector3.one * 1.3f);
+                PlaceAsset(stSignalPrefab, st.transform, new Vector3(4.8f, 0.2f, -19f), Quaternion.identity, Vector3.one * 1.3f);
+                PlaceAsset(stLampPrefab, st.transform, new Vector3(-7.5f, 1.05f, 14f), Quaternion.identity, Vector3.one * 1.2f);
+            }
             var signGo = new GameObject("Sign_" + stNames[si]);
             signGo.transform.SetParent(st.transform, false);
             signGo.transform.localPosition = new Vector3(0, 6.8f, -18.2f);
@@ -479,59 +511,6 @@ public static class BuildScript
             tm.text = stNames[si]; tm.fontSize = 48; tm.characterSize = 0.38f; tm.anchor = TextAnchor.MiddleCenter;
             tm.color = new Color(1f, 0.85f, 0.15f);
         }
-
-        // ViceCity2026 City Blocks, Skyscrapers, Hotels, Villas, Beach & Trees
-        var vcTowerPink = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Skyscraper_Neo_Deco_Pink/Skyscraper_Neo_Deco_Pink.fbx");
-        var vcTowerCyber = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Skyscraper_Vice_Cyber_Tower/Skyscraper_Vice_Cyber_Tower.fbx");
-        var vcCondo = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Condo_Wave_Balcony_Tower/Condo_Wave_Balcony_Tower.fbx");
-        var vcApt = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Apartment_Corner_Shop_Block/Apartment_Corner_Shop_Block.fbx");
-        var vcHotel = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Hotel_Ocean_Drive_2026/Hotel_Ocean_Drive_2026.fbx");
-        var vcBank = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Gov_Vice_Central_Bank/Gov_Vice_Central_Bank.fbx");
-        var vcPoliceHQ = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Gov_Police_HQ_2026/Gov_Police_HQ_2026.fbx");
-        var vcHospital = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Gov_City_Hospital_2026/Gov_City_Hospital_2026.fbx");
-        var vcNightclub = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Biz_Beach_Nightclub/Biz_Beach_Nightclub.fbx");
-        var vcCasino = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Biz_Neon_Cinema_Casino/Biz_Neon_Cinema_Casino.fbx");
-        var vcShowroom = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Biz_Supercar_Showroom/Biz_Supercar_Showroom.fbx");
-        var vcMarket = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Biz_Supermarket_24_7/Biz_Supermarket_24_7.fbx");
-        var vcMansion = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Villa_Pool_Mansion/Villa_Pool_Mansion.fbx");
-        var vcVillaCoral = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Villa_Miami_Pastel_Coral/Villa_Miami_Pastel_Coral.fbx");
-        var vcVillaGlass = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Villa_Ocean_Glass_2026/Villa_Ocean_Glass_2026.fbx");
-        var vcHouseMod = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/House_Suburban_Modern_2026/House_Suburban_Modern_2026.fbx");
-        var vcLifeguard = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Beach_Lifeguard_Tower_2026/Beach_Lifeguard_Tower_2026.fbx");
-        var vcTikiBar = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Beach_Tiki_Juice_Bar/Beach_Tiki_Juice_Bar.fbx");
-        var vcCabana = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part1/Beach_Cabana_VIP_Lounge/Beach_Cabana_VIP_Lounge.fbx");
-        var vcYacht = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Water_Luxury_Yacht_2026/Water_Luxury_Yacht_2026.fbx");
-        var vcCatamaran = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Water_Luxury_Catamaran/Water_Luxury_Catamaran.fbx");
-        var vcPalm = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Tree_Miami_Palm_Tall/Tree_Miami_Palm_Tall.fbx");
-        var vcJacaranda = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Tree_Jacaranda_Purple/Tree_Jacaranda_Purple.fbx");
-        var vcBanyan = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Tree_Tropical_Banyan/Tree_Tropical_Banyan.fbx");
-
-        GameObject[] vcCityGrid = { vcTowerPink, vcTowerCyber, vcCondo, vcApt, vcHotel, vcNightclub, vcCasino, vcShowroom, vcMarket, vcMansion, vcVillaCoral, vcVillaGlass, vcHouseMod };
-        int bi = 0;
-        float[] bx = { -250f, -175f, -105f, 34f, 95f, 155f };
-        float[] bz = { -260f, -180f, -95f, -24f, 34f, 105f, 195f, 275f };
-        foreach (float dx in bx)
-        {
-            foreach (float dz in bz)
-            {
-                if (Mathf.Abs(dx) < 30f && Mathf.Abs(dz) < 30f) continue;
-                if (Mathf.Abs(dx + 42f) < 26f) continue;
-                var pf = vcCityGrid[bi % vcCityGrid.Length];
-                PlaceAsset(pf, world.transform, new Vector3(center.x + dx, baseY + 0.05f, center.z + dz), Quaternion.Euler(0f, (bi % 4) * 90f, 0f), Vector3.one * 2.35f);
-                PlaceAsset(bi % 3 == 0 ? vcPalm : (bi % 3 == 1 ? vcJacaranda : vcBanyan), world.transform, new Vector3(center.x + dx + 18f, baseY + 0.05f, center.z + dz + 16f), Quaternion.identity, Vector3.one * 1.95f);
-                bi++;
-            }
-        }
-        PlaceAsset(vcBank, world.transform, new Vector3(center.x + 26f, baseY + 0.05f, center.z + 24f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.35f);
-        PlaceAsset(vcPoliceHQ, world.transform, new Vector3(center.x - 108f, baseY + 0.05f, center.z - 55f), Quaternion.Euler(0, 90f, 0), Vector3.one * 2.3f);
-        PlaceAsset(vcHospital, world.transform, new Vector3(center.x - 108f, baseY + 0.05f, center.z + 45f), Quaternion.Euler(0, 90f, 0), Vector3.one * 2.3f);
-        PlaceAsset(vcLifeguard, world.transform, new Vector3(center.x + 265f, baseY + 0.05f, center.z + 15f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.0f);
-        PlaceAsset(vcTikiBar, world.transform, new Vector3(center.x + 250f, baseY + 0.05f, center.z - 35f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.0f);
-        PlaceAsset(vcCabana, world.transform, new Vector3(center.x + 255f, baseY + 0.05f, center.z + 65f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.0f);
-        PlaceAsset(vcYacht, world.transform, new Vector3(center.x + 395f, baseY - 0.1f, center.z + 40f), Quaternion.Euler(0, 20f, 0), Vector3.one * 2.2f);
-        PlaceAsset(vcCatamaran, world.transform, new Vector3(center.x + 385f, baseY - 0.1f, center.z - 55f), Quaternion.Euler(0, -15f, 0), Vector3.one * 2.2f);
-        for (float dz = -280f; dz <= 280f; dz += 42f)
-            PlaceAsset(vcPalm, world.transform, new Vector3(center.x + 225f, baseY + 0.05f, center.z + dz), Quaternion.identity, Vector3.one * 2.1f);
         // Potholes scattered along Mumbai roads + Zebra Crosswalks
         for (int ph = 0; ph < 18; ph++)
         {
