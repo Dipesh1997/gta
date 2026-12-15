@@ -26,10 +26,7 @@ namespace ViceOpenWorld
         void InitMissionsAndProps()
         {
             Vector3 basePos = useExistingCartoonCity ? new Vector3(playerSpawnPos.x, 0f, playerSpawnPos.z) : Vector3.zero;
-            // 3 Stunt Ramps
-            CreateStuntRamp(basePos + new Vector3(0f, 0.05f, 34f), 0f);
-            CreateStuntRamp(basePos + new Vector3(32f, 0.05f, 18f), 90f);
-            CreateStuntRamp(basePos + new Vector3(-32f, 0.05f, -25f), 0f);
+            // Ramps removed across map: stunts are performed by driving at speed off bridge slopes/mid-spans!
 
             // Explosive Red Fuel Barrels
             Vector3[] barrelPositions =
@@ -230,45 +227,58 @@ namespace ViceOpenWorld
             root.transform.position = pos;
             root.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
 
-            // Sloped asphalt ramp deck
+            // Japanese highway asphalt ramp with flush road-level entry (14 deg gentle slope)
+            float len = 14f;
+            float angle = 14f;
+            float rad = angle * Mathf.Deg2Rad;
+            float centerY = (len * 0.5f) * Mathf.Sin(rad) - 0.14f;
+
             var deck = GameObject.CreatePrimitive(PrimitiveType.Cube);
             deck.name = "StuntRamp";
             deck.transform.SetParent(root.transform, false);
-            deck.transform.localPosition = new Vector3(0, 1.05f, 0);
-            deck.transform.localRotation = Quaternion.Euler(-18f, 0f, 0f);
-            deck.transform.localScale = new Vector3(5.8f, 0.35f, 11f);
-            deck.GetComponent<Renderer>().material = MakeWorldMat(null, new Color(0.18f, 0.2f, 0.24f), 0.6f);
+            deck.transform.localPosition = new Vector3(0f, centerY, 0f);
+            deck.transform.localRotation = Quaternion.Euler(-angle, 0f, 0f);
+            deck.transform.localScale = new Vector3(6.2f, 0.32f, len);
+            deck.GetComponent<Renderer>().material = MakeWorldMat(null, new Color(0.14f, 0.15f, 0.18f), 0.25f);
 
-            // Glowing neon boost stripes & side rails
+            // Concrete support pier at high end
+            var pier = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            pier.transform.SetParent(root.transform, false);
+            pier.transform.localPosition = new Vector3(0f, centerY * 0.9f, (len * 0.42f) * Mathf.Cos(rad));
+            pier.transform.localScale = new Vector3(5.6f, centerY * 1.85f, 1.2f);
+            pier.GetComponent<Renderer>().material = MakeWorldMat(null, new Color(0.55f, 0.57f, 0.6f), 0.2f);
+
+            // Japanese steel/amber highway guardrails + cyan launch chevrons
             for (int i = -1; i <= 1; i += 2)
             {
                 var rail = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 rail.transform.SetParent(root.transform, false);
-                rail.transform.localPosition = new Vector3(i * 2.85f, 1.35f, 0);
-                rail.transform.localRotation = Quaternion.Euler(-18f, 0f, 0f);
-                rail.transform.localScale = new Vector3(0.22f, 0.55f, 11.2f);
+                rail.transform.localPosition = new Vector3(i * 3.05f, centerY + 0.32f, 0f);
+                rail.transform.localRotation = Quaternion.Euler(-angle, 0f, 0f);
+                rail.transform.localScale = new Vector3(0.2f, 0.5f, len);
                 Destroy(rail.GetComponent<Collider>());
-                rail.GetComponent<Renderer>().material = MakeWorldMat(null, new Color(1f, 0.45f, 0.08f), 0.85f, new Color(1f, 0.4f, 0.05f) * 2.2f);
+                rail.GetComponent<Renderer>().material = MakeWorldMat(null, new Color(1f, 0.72f, 0.12f), 0.75f, new Color(1f, 0.55f, 0.05f) * 1.4f);
             }
-            for (int z = -3; z <= 3; z += 3)
+            for (int z = -4; z <= 4; z += 4)
             {
                 var chev = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 chev.transform.SetParent(root.transform, false);
-                chev.transform.localPosition = new Vector3(0, 1.25f + z * 0.31f, z);
-                chev.transform.localRotation = Quaternion.Euler(-18f, 0f, 0f);
-                chev.transform.localScale = new Vector3(3.8f, 0.08f, 0.9f);
+                chev.transform.localPosition = new Vector3(0f, centerY + z * Mathf.Sin(rad) + 0.18f, z * Mathf.Cos(rad));
+                chev.transform.localRotation = Quaternion.Euler(-angle, 0f, 0f);
+                chev.transform.localScale = new Vector3(3.8f, 0.06f, 0.85f);
                 Destroy(chev.GetComponent<Collider>());
-                chev.GetComponent<Renderer>().material = MakeWorldMat(null, Color.cyan, 0.9f, Color.cyan * 3f);
+                chev.GetComponent<Renderer>().material = MakeWorldMat(null, new Color(0.15f, 0.92f, 1f), 0.85f, new Color(0.1f, 0.85f, 1f) * 2.0f);
             }
-            stuntRampBounds.Add(new Bounds(pos + new Vector3(0, 1.2f, 0), new Vector3(6.4f, 3.5f, 11.5f)));
+            stuntRampBounds.Add(new Bounds(pos + new Vector3(0f, centerY + 0.5f, 0f), new Vector3(6.8f, 4.2f, len + 1f)));
         }
 
         void CreateExplosiveBarrel(Vector3 pos)
         {
+            pos = SnapGround(pos);
             var barrel = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             barrel.name = "ExplosiveBarrel";
-            barrel.transform.position = pos;
-            barrel.transform.localScale = new Vector3(0.85f, 0.75f, 0.85f);
+            barrel.transform.position = pos + Vector3.up * 0.55f;
+            barrel.transform.localScale = new Vector3(0.48f, 0.55f, 0.48f);
             barrel.GetComponent<Renderer>().material = MakeWorldMat(null, new Color(0.88f, 0.12f, 0.12f), 0.55f);
             explosiveBarrels.Add(barrel);
         }
@@ -430,6 +440,30 @@ namespace ViceOpenWorld
 
             CreateActionButton(charSelectPanel.transform, uiFont, "PLAY AS JASON", new Vector2(0.5f, 0.5f), new Vector2(-155, -45), new Vector2(260, 110), new Color(0.16f, 0.45f, 0.85f, 0.95f), () => SelectCharacter(false));
             CreateActionButton(charSelectPanel.transform, uiFont, "PLAY AS LUCIA", new Vector2(0.5f, 0.5f), new Vector2(155, -45), new Vector2(260, 110), new Color(0.92f, 0.18f, 0.58f, 0.95f), () => SelectCharacter(true));
+
+            if (splashScreenTex != null)
+            {
+                charSelectPanel.SetActive(false);
+                splashOverlayPanel = new GameObject("SplashOverlay");
+                splashOverlayPanel.transform.SetParent(canvasRoot, false);
+                var rt = splashOverlayPanel.AddComponent<RectTransform>();
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+                var raw = splashOverlayPanel.AddComponent<RawImage>();
+                raw.texture = splashScreenTex;
+                raw.color = Color.white;
+                var btn = splashOverlayPanel.AddComponent<Button>();
+                btn.onClick.AddListener(() =>
+                {
+                    splashTimer = 0f;
+                    splashOverlayPanel.SetActive(false);
+                    if (charSelectPanel != null) charSelectPanel.SetActive(true);
+                });
+                CreateText(splashOverlayPanel.transform, uiFont, "TAP TO CONTINUE", 24, TextAnchor.LowerRight, new Color(1f, 1f, 1f, 0.92f), new Vector2(20, 24), new Vector2(-32, 68));
+                splashTimer = 2.6f;
+            }
         }
     }
 }

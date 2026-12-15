@@ -29,8 +29,8 @@ public static class BuildScript
         CreateMainCityScene();
 
         PlayerSettings.productName = "Vice Open World";
-        PlayerSettings.bundleVersion = "2.0.6";
-        PlayerSettings.Android.bundleVersionCode = 9;
+        PlayerSettings.bundleVersion = "2.0.7";
+        PlayerSettings.Android.bundleVersionCode = 10;
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "gtasix.openworld.game");
         PlayerSettings.SplashScreen.show = false;
         PlayerSettings.SplashScreen.showUnityLogo = false;
@@ -50,6 +50,29 @@ public static class BuildScript
         {
             PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Android, new[] { appIcon }, IconKind.Application);
             PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Android, new[] { appIcon }, IconKind.Any);
+        }
+        var splashImp = AssetImporter.GetAtPath("Assets/Textures/splash_screen.png") as TextureImporter;
+        if (splashImp != null)
+        {
+            splashImp.textureType = TextureImporterType.GUI;
+            splashImp.npotScale = TextureImporterNPOTScale.None;
+            splashImp.mipmapEnabled = false;
+            splashImp.isReadable = true;
+            splashImp.SaveAndReimport();
+        }
+        var splashTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/splash_screen.png");
+        if (splashTex != null)
+        {
+            var psObj = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+            if (psObj != null && psObj.Length > 0)
+            {
+                var so = new SerializedObject(psObj[0]);
+                var prop = so.FindProperty("androidSplashScreen");
+                if (prop != null) prop.objectReferenceValue = splashTex;
+                var scaleProp = so.FindProperty("AndroidSplashScreenScale");
+                if (scaleProp != null) scaleProp.intValue = 2; // ScaleToFill
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
         PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)36;
@@ -297,6 +320,7 @@ public static class BuildScript
         rt.armourPlatePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Battle Royale UI - V1.2/Prefabs/Pickups/ArmourPlate_Pickup.prefab");
         rt.entryHousePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ALP_Assets/country house01/Prefabs/House_Prefab.prefab");
         rt.entryDoorPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ALP_Assets/country house01/Prefabs/Door01_pr.prefab");
+        rt.splashScreenTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/splash_screen.png");
         rt.destructibleAssetPrefabs = new[]
         {
             AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ViceCity2026/Part2/Trash_Dumpster_Alley/Trash_Dumpster_Alley.fbx"),
@@ -341,7 +365,8 @@ public static class BuildScript
         float baseY = center.y - 0.12f;
 
         Material grassMat = GetOrCreateSavedMat("CityGrass", rt.grassTex, new Color(0.28f, 0.56f, 0.24f), 0.08f, new Vector2(45, 45));
-        Material roadMat = GetOrCreateSavedMat("CityAsphalt", rt.asphaltTex, new Color(0.16f, 0.17f, 0.19f), 0.03f, new Vector2(2, 40));
+        Material roadMat = GetOrCreateSavedMat("CityAsphalt", rt.asphaltTex, new Color(0.24f, 0.25f, 0.28f), 0.0f, new Vector2(1, 20));
+        Material urbanGroundMat = GetOrCreateSavedMat("UrbanMatteGround", null, new Color(0.30f, 0.32f, 0.35f), 0.0f, Vector2.one);
         Material potholeMat = GetOrCreateSavedMat("RoadPothole", null, new Color(0.06f, 0.06f, 0.07f), 0.02f, Vector2.one);
         Material sandMat = GetOrCreateSavedMat("BeachSand", rt.sandTex, new Color(0.94f, 0.85f, 0.64f), 0.15f, new Vector2(8, 50));
         Material waterMat = GetOrCreateSavedMat("OceanWater", rt.waterTex, new Color(0.08f, 0.52f, 0.88f), 0.88f, new Vector2(20, 50));
@@ -359,8 +384,8 @@ public static class BuildScript
             g.GetComponent<Renderer>().sharedMaterial = m;
         }
 
-        // Solid 1200x1200 base land underneath & surrounding Demonstration.unity so nothing ever floats!
-        MakeBox("MainLandBase", new Vector3(center.x - 100f, baseY - 0.5f, center.z), new Vector3(900f, 1f, 1100f), grassMat);
+        // Matte non-reflective urban ground base (library assets used for all roads, bridges, rails, houses & buildings!)
+        MakeBox("MainLandBase", new Vector3(center.x - 140f, baseY - 0.5f, center.z), new Vector3(760f, 1f, 920f), urbanGroundMat);
         // Vice Beach & Shimmering Ocean to the East
         MakeBox("ViceBeachLand", new Vector3(center.x + 260f, baseY - 0.45f, center.z), new Vector3(120f, 1f, 1100f), sandMat);
         MakeBox("ViceOceanWater", new Vector3(center.x + 520f, baseY - 0.7f, center.z), new Vector3(420f, 1f, 1150f), waterMat);
@@ -379,33 +404,9 @@ public static class BuildScript
         // Vice River & Highway Bridge
         MakeBox("ViceRiverWater", new Vector3(center.x + 170f, baseY - 0.65f, center.z), new Vector3(55f, 1f, 1100f), waterMat);
 
-        // Connected 5x5 Boulevard Grid extending outward from Demonstration.unity + Road Markers
-        Material whiteLineMat = GetOrCreateSavedMat("RoadStripeWhite", null, Color.white, 0.4f, Vector2.one);
-        Material yellowLineMat = GetOrCreateSavedMat("RoadStripeYellow", null, new Color(0.98f, 0.8f, 0.12f), 0.4f, Vector2.one);
-        float[] offsets = { -240f, -120f, 0f, 120f, 240f };
-        foreach (float o in offsets)
-        {
-            MakeBox("ExtRoad_NS_" + o, new Vector3(center.x + o, baseY + 0.02f, center.z), new Vector3(16f, 0.1f, 880f), roadMat);
-            MakeBox("ExtRoad_EW_" + o, new Vector3(center.x + 40f, baseY + 0.02f, center.z + o), new Vector3(680f, 0.1f, 16f), roadMat);
-            for (float s = -280f; s <= 280f; s += 22f)
-            {
-                var dNS = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                dNS.name = "MarkerNS"; dNS.transform.SetParent(world.transform, false);
-                dNS.transform.position = new Vector3(center.x + o, baseY + 0.08f, center.z + s);
-                dNS.transform.localScale = new Vector3(0.35f, 0.02f, 9f);
-                Object.DestroyImmediate(dNS.GetComponent<Collider>());
-                dNS.GetComponent<Renderer>().sharedMaterial = yellowLineMat;
+        // Roads come exclusively from Japan City (PQ_Remake_AKIHABARA.fbx) â€” no custom cube roads!
 
-                var dEW = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                dEW.name = "MarkerEW"; dEW.transform.SetParent(world.transform, false);
-                dEW.transform.position = new Vector3(center.x + s, baseY + 0.08f, center.z + o);
-                dEW.transform.localScale = new Vector3(9f, 0.02f, 0.35f);
-                Object.DestroyImmediate(dEW.GetComponent<Collider>());
-                dEW.GetComponent<Renderer>().sharedMaterial = whiteLineMat;
-            }
-        }
-
-        // Pure Japan City Map (ZRNAssets Akihabara + Japanese_Station only! ViceCity2026 & Cartoon City excluded!)
+        // Cover ENTIRE green land with dense 95m-spaced Japan City (PQ_Remake_AKIHABARA) roads, buildings, bridges & props!
         Shader urpLitShader = Shader.Find("Universal Render Pipeline/Lit");
         void PlaceAsset(GameObject prefab, Transform parent, Vector3 localPos, Quaternion localRot, Vector3 scale)
         {
@@ -414,6 +415,59 @@ public static class BuildScript
             go.transform.localPosition = localPos;
             go.transform.localRotation = localRot;
             go.transform.localScale = scale;
+            go.isStatic = true;
+            // Enforce realistic real-world height ratios for houses & street props
+            if (go.name.Contains("House") || go.name.Contains("Dhivehi"))
+            {
+                var rends = go.GetComponentsInChildren<Renderer>(true);
+                if (rends.Length > 0)
+                {
+                    Bounds hb = rends[0].bounds;
+                    for (int ri = 1; ri < rends.Length; ri++) hb.Encapsulate(rends[ri].bounds);
+                    if (hb.size.y > 0.1f && hb.size.y < 7.5f)
+                        go.transform.localScale *= (7.5f / hb.size.y);
+                    else if (hb.size.y > 16f)
+                        go.transform.localScale *= (15.0f / hb.size.y);
+                }
+            }
+            else if (go.name.Contains("SM_Lamp") || go.name.Contains("SM_Bench") || go.name.Contains("SM_TrashCan"))
+            {
+                var rends = go.GetComponentsInChildren<Renderer>(true);
+                if (rends.Length > 0)
+                {
+                    Bounds pb = rends[0].bounds;
+                    for (int ri = 1; ri < rends.Length; ri++) pb.Encapsulate(rends[ri].bounds);
+                    float tgtH = go.name.Contains("Lamp") ? 4.8f : (go.name.Contains("Bench") ? 0.95f : 1.05f);
+                    if (pb.size.y > 0.05f) go.transform.localScale *= (tgtH / pb.size.y);
+                }
+            }
+            if (go.name.Contains("AKIHABARA") || go.name.Contains("bridge") || go.name.Contains("Platform"))
+            {
+                foreach (var mf in go.GetComponentsInChildren<MeshFilter>(true))
+                {
+                    if (mf.sharedMesh != null && mf.gameObject.GetComponent<Collider>() == null)
+                    {
+                        var r = mf.GetComponent<Renderer>();
+                        if (r != null && r.bounds.size.sqrMagnitude > 12f)
+                            mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
+                    }
+                }
+            }
+            else if (go.name.Contains("House") || go.name.Contains("Dhivehi") || go.name.Contains("Building"))
+            {
+                if (go.GetComponentInChildren<Collider>() == null)
+                {
+                    var rends = go.GetComponentsInChildren<Renderer>(true);
+                    if (rends.Length > 0)
+                    {
+                        Bounds b = rends[0].bounds;
+                        for (int ri = 1; ri < rends.Length; ri++) b.Encapsulate(rends[ri].bounds);
+                        var bc = go.AddComponent<BoxCollider>();
+                        bc.center = go.transform.InverseTransformPoint(b.center);
+                        bc.size = new Vector3(b.size.x / Mathf.Max(0.1f, go.transform.lossyScale.x), b.size.y / Mathf.Max(0.1f, go.transform.lossyScale.y), b.size.z / Mathf.Max(0.1f, go.transform.lossyScale.z));
+                    }
+                }
+            }
             if (urpLitShader != null)
             {
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true))
@@ -430,46 +484,167 @@ public static class BuildScript
                             if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
                             EditorUtility.SetDirty(m);
                         }
+                        if (go.name.Contains("House_1") || go.name.Contains("House_2") || go.name.Contains("House_3"))
+                        {
+                            Color bc = m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor") : Color.white;
+                            if (bc.r > 0.78f && bc.g > 0.75f && bc.b > 0.68f)
+                            {
+                                string mn = m.name.ToLowerInvariant();
+                                Color fixedCol = mn.Contains("roof") ? new Color(0.56f, 0.28f, 0.22f) : new Color(0.66f, 0.58f, 0.48f);
+                                if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", fixedCol);
+                                if (m.HasProperty("_Color")) m.SetColor("_Color", fixedCol);
+                                if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.05f);
+                                EditorUtility.SetDirty(m);
+                            }
+                        }
                     }
                 }
             }
         }
 
-        // Tile Enlarged Japan City (PQ_Remake_AKIHABARA) & its roads across the entire map!
         if (rt.akihabaraPrefab != null)
         {
-            Vector3[] jpOffsets = {
-                new Vector3(-115f, 0.05f, 70f),
-                new Vector3(135f, 0.05f, 70f),
-                new Vector3(-115f, 0.05f, -180f),
-                new Vector3(135f, 0.05f, -180f),
-                new Vector3(-115f, 0.05f, 320f),
-                new Vector3(135f, 0.05f, 320f),
-                new Vector3(-340f, 0.05f, 70f),
-                new Vector3(-340f, 0.05f, -180f),
-                new Vector3(-340f, 0.05f, 320f)
-            };
-            float[] jpYaws = { 0f, 180f, 90f, 270f, 0f, 180f, 90f, 0f, 270f };
-            for (int ji = 0; ji < jpOffsets.Length; ji++)
+            // Connected Grey Asset Road Grid (Cartoon City road_001 + road_009 intersections tinted clean grey)
+            var assetRoadPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ithappy/Cartoon_City_Free/Prefabs/Roads/road_001.prefab");
+            var assetCrossPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ithappy/Cartoon_City_Free/Prefabs/Roads/road_009.prefab") ?? assetRoadPrefab;
+            void TintGreyRoad(GameObject rGo)
             {
-                PlaceAsset(rt.akihabaraPrefab, world.transform, center + jpOffsets[ji], Quaternion.Euler(0f, jpYaws[ji], 0f), Vector3.one * 2.25f);
+                if (rGo == null) return;
+                foreach (var rend in rGo.GetComponentsInChildren<Renderer>(true))
+                {
+                    foreach (var m in rend.sharedMaterials)
+                    {
+                        if (m == null) continue;
+                        string mn = m.name.ToLowerInvariant();
+                        if (mn.Contains("road") || mn.Contains("asphalt") || mn.Contains("dark") || mn.Contains("street"))
+                        {
+                            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", new Color(0.58f, 0.60f, 0.64f));
+                            if (m.HasProperty("_Color")) m.SetColor("_Color", new Color(0.58f, 0.60f, 0.64f));
+                            if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.02f);
+                            EditorUtility.SetDirty(m);
+                        }
+                    }
+                }
+            }
+            if (assetRoadPrefab != null)
+            {
+                TintGreyRoad(assetRoadPrefab);
+                TintGreyRoad(assetCrossPrefab);
+                for (float rz = -260f; rz <= 260f; rz += 20f)
+                {
+                    bool isCross = Mathf.Abs(rz - 20f) < 1f || Mathf.Abs(rz - 140f) < 1f || Mathf.Abs(rz + 140f) < 1f;
+                    PlaceAsset(isCross ? assetCrossPrefab : assetRoadPrefab, world.transform, new Vector3(center.x, baseY + 0.14f, center.z + rz), Quaternion.identity, new Vector3(2.0f, 1.0f, 2.0f));
+                }
+                foreach (float cz in new[] { -140f, 20f, 140f })
+                {
+                    for (float rx = -200f; rx <= 120f; rx += 20f)
+                    {
+                        if (Mathf.Abs(rx) < 5f || Mathf.Abs(rx + 42f) < 18f) continue; // keep intersection & railway overpass gap clear
+                        PlaceAsset(assetRoadPrefab, world.transform, new Vector3(center.x + rx, baseY + 0.14f, center.z + cz), Quaternion.Euler(0, 90f, 0), new Vector3(2.0f, 1.0f, 2.0f));
+                    }
+                }
+            }
+            // Well-spaced, towering Japanese city blocks keeping railway corridor (X = -65..-19) completely clear!
+            float[] jx = { -405f, -265f, 130f };
+            float[] jz = { -290f, -155f, 0f, 155f, 290f };
+            float[] yaws = { 0f, 90f, 180f, 270f };
+            float[] scls = { 3.2f, 3.6f, 4.0f, 3.4f };
+            int ji = 0;
+            foreach (float x in jx)
+            {
+                foreach (float z in jz)
+                {
+                    if (Mathf.Abs(x) < 280f && Mathf.Abs(z) < 180f) continue;
+                    PlaceAsset(rt.akihabaraPrefab, world.transform, center + new Vector3(x, 0.02f, z), Quaternion.Euler(0f, yaws[ji % yaws.Length], 0f), Vector3.one * scls[ji % scls.Length]);
+                    ji++;
+                }
             }
         }
 
-        // ==================== RAILWAY & JAPANESE STATION PREFABS ====================
-        float railX = center.x - 42f;
-        MakeBox("Mumbai_Rail_Ballast", new Vector3(railX, baseY + 0.06f, center.z), new Vector3(12f, 0.18f, 820f), sleeperMat);
-        float[] trackOffsets = { -3.5f, -1.8f, 1.8f, 3.5f };
-        foreach (float tx in trackOffsets)
-            MakeBox("Mumbai_Rail_" + tx, new Vector3(railX + tx, baseY + 0.22f, center.z), new Vector3(0.22f, 0.14f, 820f), railSteelMat);
-        for (float sz = -380f; sz <= 380f; sz += 6f)
+        // Realistic-Scale Japan Street Objects (Lamps, Benches, TrashCans) — Bridges placed ONLY at road crossings (<= 20)
+        var jpBridge = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/OccaSoftware/Low Poly Fantasy Village/Meshes/bridge.fbx");
+        var jpLamp = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Lamp_01.prefab");
+        var jpBench = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Bench_01.prefab");
+        var jpTrash = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_TrashCan_01.prefab");
+        for (int br = -3; br <= 3; br++)
         {
-            var slp = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            slp.name = "Sleeper"; slp.transform.SetParent(world.transform, false);
-            slp.transform.position = new Vector3(railX, baseY + 0.16f, center.z + sz);
-            slp.transform.localScale = new Vector3(10.5f, 0.08f, 0.45f);
-            Object.DestroyImmediate(slp.GetComponent<Collider>());
-            slp.GetComponent<Renderer>().sharedMaterial = sleeperMat;
+            PlaceAsset(jpLamp, world.transform, new Vector3(center.x - 10.5f, baseY + 0.05f, center.z + br * 36f), Quaternion.identity, Vector3.one * 1.15f);
+            PlaceAsset(jpBench, world.transform, new Vector3(center.x + 11.2f, baseY + 0.05f, center.z + br * 36f + 6f), Quaternion.Euler(0, -90f, 0), Vector3.one * 1.0f);
+            PlaceAsset(jpTrash, world.transform, new Vector3(center.x + 11.2f, baseY + 0.05f, center.z + br * 36f + 10f), Quaternion.identity, Vector3.one * 0.95f);
+        }
+
+        // Populate blank grey areas with random Village Houses & Japanese City Assets only (no custom cubes!)
+        var fillPrefabs = new[]
+        {
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/OccaSoftware/Low Poly Fantasy Village/Prefabs/House_1.prefab"),
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/OccaSoftware/Low Poly Fantasy Village/Prefabs/House_2.prefab"),
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/OccaSoftware/Low Poly Fantasy Village/Prefabs/House_3.prefab"),
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ALP_Assets/country house01/Prefabs/House_Prefab.prefab"),
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ALP_Assets/country house01/Prefabs/House_Green_Prefab.prefab"),
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/DhivehiHouse01/Prefabs/Dhivehi_House_01.prefab"),
+            rt.akihabaraPrefab
+        };
+        float[] fillX = { -115f, -82f, 48f, 78f, 108f, 134f, 214f };
+        float[] fillZ = { -240f, -200f, -172f, -100f, -64f, -24f, 56f, 92f, 172f, 212f, 250f };
+        int fi = 0;
+        foreach (float fx in fillX)
+        {
+            foreach (float fz in fillZ)
+            {
+                if (fx > 15f && fx < 45f && fz > 10f && fz < 60f) continue;
+                if (Mathf.Abs(fz - 20f) < 18f || Mathf.Abs(fz - 140f) < 18f || Mathf.Abs(fz + 140f) < 18f) continue;
+                var fp = fillPrefabs[(fi * 7 + (int)Mathf.Abs(fx + fz)) % fillPrefabs.Length];
+                if (fp != null)
+                {
+                    if (fp == rt.akihabaraPrefab && (Mathf.Abs(fx) < 95f || fx > 130f))
+                        fp = fillPrefabs[fi % 6];
+                    float sc = (fp == rt.akihabaraPrefab) ? 2.15f : (1.55f + (fi % 3) * 0.15f);
+                    PlaceAsset(fp, world.transform, new Vector3(center.x + fx, baseY + 0.05f, center.z + fz), Quaternion.Euler(0f, (fi % 4) * 90f, 0f), Vector3.one * sc);
+                }
+                fi++;
+            }
+        }
+
+        // ==================== RAILWAY TRACKS, OVERPASS BRIDGES & JAPANESE STATION PREFABS ====================
+        float railX = center.x - 42f;
+        var jpRailPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Train_Rail_01.prefab");
+        if (jpRailPrefab != null)
+        {
+            for (float sz = -360f; sz <= 360f; sz += 6f)
+            {
+                // Rotate 90 deg around Y so rails run North-South (parallel to trains) instead of sideways!
+                PlaceAsset(jpRailPrefab, world.transform, new Vector3(railX - 2.6f, baseY + 0.12f, center.z + sz), Quaternion.Euler(0f, 90f, 0f), new Vector3(1.6f, 1.2f, 1.15f));
+                PlaceAsset(jpRailPrefab, world.transform, new Vector3(railX + 2.6f, baseY + 0.12f, center.z + sz), Quaternion.Euler(0f, 90f, 0f), new Vector3(1.6f, 1.2f, 1.15f));
+            }
+        }
+        // End-to-end sloped Overpass Bridges at road crossings ONLY (matte light-grey, clear of Dadar station)
+        Material bridgeDeckMat = GetOrCreateSavedMat("BridgeMatteConcrete", null, new Color(0.56f, 0.58f, 0.62f), 0.0f, Vector2.one);
+        void BuildSlopedRoadBridge(string bName, Vector3 bPos, float deckLen, float deckH)
+        {
+            var bg = new GameObject(bName);
+            bg.transform.SetParent(world.transform, false);
+            bg.transform.position = bPos;
+            var deck = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            deck.name = bName + "_Deck"; deck.transform.SetParent(bg.transform, false);
+            deck.transform.localPosition = new Vector3(0f, deckH, 0f);
+            deck.transform.localScale = new Vector3(deckLen, 0.7f, 14f);
+            deck.GetComponent<Renderer>().sharedMaterial = bridgeDeckMat;
+            float slopeLen = 22f;
+            float slopeAng = Mathf.Asin(Mathf.Clamp01(deckH / slopeLen)) * Mathf.Rad2Deg;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var slope = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                slope.name = bName + "_Slope_" + side; slope.transform.SetParent(bg.transform, false);
+                slope.transform.localPosition = new Vector3(side * (deckLen * 0.5f + slopeLen * 0.45f), deckH * 0.5f, 0f);
+                slope.transform.localRotation = Quaternion.Euler(0f, 0f, -side * slopeAng);
+                slope.transform.localScale = new Vector3(slopeLen, 0.7f, 14f);
+                slope.GetComponent<Renderer>().sharedMaterial = bridgeDeckMat;
+            }
+        }
+        foreach (float cz in new[] { -95f, 20f, 140f })
+        {
+            BuildSlopedRoadBridge("RailOverpass_" + cz, new Vector3(railX, baseY + 0.14f, center.z + cz), 24f, 5.6f);
+            BuildSlopedRoadBridge("RiverBridge_" + cz, new Vector3(center.x + 170f, baseY + 0.14f, center.z + cz), 58f, 4.6f);
         }
 
         var stPlatformPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/Station_Platform.prefab");
@@ -480,9 +655,15 @@ public static class BuildScript
         var stClockPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Clock_01.prefab");
         var stSignalPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Rail_signal_01.prefab");
         var stLampPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Lamp_01.prefab");
+        var stGabledPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/Wooden_Shelter_Gabled_02.prefab");
+        var stFencePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Fence.prefab");
+        var stWallPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_TWall.prefab");
+        var stSignHorizPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Sign_Horizontal.prefab");
+        var stSignVertPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Japanese_Station/Prefabs/SM_Sign_Vertical.prefab");
 
         string[] stNames = { "BORIVALI", "ANDHERI", "BANDRA", "DADAR", "CHURCHGATE" };
         float[] stZ = { 340f, 170f, 45f, -150f, -340f };
+        Material stationBrownMat = GetOrCreateSavedMat("StationBoardZoneBrown", null, new Color(0.76f, 0.58f, 0.38f), 0.05f, Vector2.one);
         for (int si = 0; si < stNames.Length; si++)
         {
             var st = new GameObject("Station_" + stNames[si]);
@@ -490,24 +671,46 @@ public static class BuildScript
             st.transform.position = new Vector3(railX, baseY, center.z + stZ[si]);
             if (stPlatformPrefab != null)
             {
-                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(-9.5f, 0f, 0f), Quaternion.identity, new Vector3(1.65f, 1.35f, 2.8f));
-                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(9.5f, 0f, 0f), Quaternion.Euler(0, 180f, 0), new Vector3(1.65f, 1.35f, 2.8f));
-                PlaceAsset(stShelterPrefab, st.transform, new Vector3(-10.2f, 1.4f, 0f), Quaternion.identity, Vector3.one * 1.75f);
-                PlaceAsset(stShelterPrefab, st.transform, new Vector3(10.2f, 1.4f, 0f), Quaternion.Euler(0, 180f, 0), Vector3.one * 1.75f);
-                PlaceAsset(stSignFramePrefab, st.transform, new Vector3(0f, 1.4f, -14f), Quaternion.identity, Vector3.one * 1.8f);
-                PlaceAsset(stBenchPrefab, st.transform, new Vector3(-9.8f, 1.4f, -6f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.6f);
-                PlaceAsset(stBenchPrefab, st.transform, new Vector3(9.8f, 1.4f, 6f), Quaternion.Euler(0, -90f, 0), Vector3.one * 1.6f);
-                PlaceAsset(stTicketPrefab, st.transform, new Vector3(-11.2f, 1.4f, 10f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.6f);
-                PlaceAsset(stClockPrefab, st.transform, new Vector3(-9.0f, 5.2f, 0f), Quaternion.identity, Vector3.one * 1.75f);
-                PlaceAsset(stSignalPrefab, st.transform, new Vector3(5.6f, 0.25f, -22f), Quaternion.identity, Vector3.one * 1.75f);
-                PlaceAsset(stLampPrefab, st.transform, new Vector3(-9.0f, 1.4f, 16f), Quaternion.identity, Vector3.one * 1.65f);
+                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(-14.8f, -0.35f, 0f), Quaternion.identity, new Vector3(2.2f, 0.65f, 4.6f));
+                PlaceAsset(stPlatformPrefab, st.transform, new Vector3(14.8f, -0.35f, 0f), Quaternion.Euler(0, 180f, 0), new Vector3(2.2f, 0.65f, 4.6f));
+                PlaceAsset(stShelterPrefab, st.transform, new Vector3(-15.5f, 0.55f, 0f), Quaternion.identity, Vector3.one * 3.8f);
+                PlaceAsset(stShelterPrefab, st.transform, new Vector3(15.5f, 0.55f, 0f), Quaternion.Euler(0, 180f, 0), Vector3.one * 3.8f);
+                PlaceAsset(stSignFramePrefab, st.transform, new Vector3(0f, 0.55f, -24f), Quaternion.identity, Vector3.one * 4.0f);
+                PlaceAsset(stBenchPrefab, st.transform, new Vector3(-14.5f, 0.55f, -8f), Quaternion.Euler(0, 90f, 0), Vector3.one * 1.4f);
+                PlaceAsset(stBenchPrefab, st.transform, new Vector3(14.5f, 0.55f, 8f), Quaternion.Euler(0, -90f, 0), Vector3.one * 1.4f);
+                PlaceAsset(stTicketPrefab, st.transform, new Vector3(-15.5f, 0.55f, 12f), Quaternion.Euler(0, 90f, 0), Vector3.one * 2.0f);
+                PlaceAsset(stClockPrefab, st.transform, new Vector3(-14.0f, 5.2f, 0f), Quaternion.identity, Vector3.one * 2.8f);
+                PlaceAsset(stSignalPrefab, st.transform, new Vector3(6.2f, 0.25f, -28f), Quaternion.identity, Vector3.one * 3.0f);
+                PlaceAsset(stLampPrefab, st.transform, new Vector3(-14.0f, 0.55f, 20f), Quaternion.identity, Vector3.one * 2.2f);
+                PlaceAsset(stGabledPrefab, st.transform, new Vector3(15.5f, 0.55f, 16f), Quaternion.Euler(0, 180f, 0), Vector3.one * 3.2f);
+                PlaceAsset(stGabledPrefab, st.transform, new Vector3(-15.5f, 0.55f, -16f), Quaternion.identity, Vector3.one * 3.2f);
+                PlaceAsset(stWallPrefab, st.transform, new Vector3(-18.5f, 0.55f, 0f), Quaternion.Euler(0, 90f, 0), new Vector3(4.5f, 3.0f, 2.0f));
+                PlaceAsset(stSignHorizPrefab, st.transform, new Vector3(14.0f, 4.4f, 0f), Quaternion.Euler(0, -90f, 0), Vector3.one * 2.2f);
+                PlaceAsset(stSignVertPrefab, st.transform, new Vector3(-14.0f, 3.8f, -10f), Quaternion.Euler(0, 90f, 0), Vector3.one * 2.2f);
             }
+            var boardZone = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            boardZone.name = "BoardZone_" + stNames[si];
+            boardZone.transform.SetParent(st.transform, false);
+            boardZone.transform.localPosition = new Vector3(8.5f, 0.08f, 0f);
+            boardZone.transform.localScale = new Vector3(4.5f, 0.06f, 22f);
+            Object.DestroyImmediate(boardZone.GetComponent<Collider>());
+            boardZone.GetComponent<Renderer>().sharedMaterial = stationBrownMat;
+
+            // Wide walkable exit ramp from East station platform down to ground/road
+            var exitRamp = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            exitRamp.name = "StationExitRamp_" + stNames[si];
+            exitRamp.transform.SetParent(st.transform, false);
+            exitRamp.transform.localPosition = new Vector3(17.5f, 0.75f, 0f);
+            exitRamp.transform.localRotation = Quaternion.Euler(0f, 0f, -12f);
+            exitRamp.transform.localScale = new Vector3(10f, 0.45f, 12f);
+            exitRamp.GetComponent<Renderer>().sharedMaterial = bridgeDeckMat;
+
             var signGo = new GameObject("Sign_" + stNames[si]);
             signGo.transform.SetParent(st.transform, false);
-            signGo.transform.localPosition = new Vector3(0, 6.8f, -18.2f);
+            signGo.transform.localPosition = new Vector3(0, 8.2f, -20.0f);
             var tm = signGo.AddComponent<TextMesh>();
-            tm.text = stNames[si]; tm.fontSize = 48; tm.characterSize = 0.38f; tm.anchor = TextAnchor.MiddleCenter;
-            tm.color = new Color(1f, 0.85f, 0.15f);
+            tm.text = stNames[si] + " STATION (BOARD TRAIN)"; tm.fontSize = 52; tm.characterSize = 0.42f; tm.anchor = TextAnchor.MiddleCenter;
+            tm.color = new Color(1f, 0.88f, 0.18f);
         }
         // Potholes scattered along Mumbai roads + Zebra Crosswalks
         for (int ph = 0; ph < 18; ph++)
@@ -522,45 +725,17 @@ public static class BuildScript
             hole.GetComponent<Renderer>().sharedMaterial = potholeMat;
         }
 
-        // Bandra-Worli Sea Link Cable-Stayed Bridge over ViceRiverWater (X = +170)
+        // End-to-end sloped SeaLink Bridge at Z = +20 (counted within 8 road-crossing bridges <= 20)
         var seaLink = new GameObject("Bandra_Worli_SeaLink");
         seaLink.transform.SetParent(world.transform, false);
-        seaLink.transform.position = new Vector3(center.x + 170f, baseY + 1.2f, center.z + 20f);
-        var deck = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        deck.transform.SetParent(seaLink.transform, false);
-        deck.transform.localScale = new Vector3(110f, 0.9f, 18f);
-        deck.GetComponent<Renderer>().sharedMaterial = roadMat;
+        seaLink.transform.position = new Vector3(center.x + 170f, baseY + 4.1f, center.z + 20f);
         for (int p = -1; p <= 1; p += 2)
         {
             var pylon = GameObject.CreatePrimitive(PrimitiveType.Cube);
             pylon.transform.SetParent(seaLink.transform, false);
-            pylon.transform.localPosition = new Vector3(p * 22f, 18f, 0);
-            pylon.transform.localScale = new Vector3(2.6f, 36f, 16f);
+            pylon.transform.localPosition = new Vector3(p * 22f, 10f, 0);
+            pylon.transform.localScale = new Vector3(2.4f, 20f, 14f);
             pylon.GetComponent<Renderer>().sharedMaterial = seaLinkMat;
-        }
-
-        // Western Express Highway Elevated Flyover (avoids road crossings between Andheri & Bandra!)
-        var flyover = new GameObject("Mumbai_Highway_Flyover");
-        flyover.transform.SetParent(world.transform, false);
-        flyover.transform.position = new Vector3(center.x + 120f, baseY + 7.2f, center.z + 60f);
-        var flyDeck = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        flyDeck.transform.SetParent(flyover.transform, false);
-        flyDeck.transform.localScale = new Vector3(14f, 0.9f, 160f);
-        flyDeck.GetComponent<Renderer>().sharedMaterial = roadMat;
-        for (int side = -1; side <= 1; side += 2)
-        {
-            var ramp = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            ramp.transform.SetParent(flyover.transform, false);
-            ramp.transform.localPosition = new Vector3(0f, -3.6f, side * 102f);
-            ramp.transform.localRotation = Quaternion.Euler(side * 9.5f, 0f, 0f);
-            ramp.transform.localScale = new Vector3(14f, 0.9f, 46f);
-            ramp.GetComponent<Renderer>().sharedMaterial = roadMat;
-
-            var pillar = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            pillar.transform.SetParent(flyover.transform, false);
-            pillar.transform.localPosition = new Vector3(0f, -3.6f, side * 45f);
-            pillar.transform.localScale = new Vector3(3.2f, 7.2f, 3.2f);
-            pillar.GetComponent<Renderer>().sharedMaterial = seaLinkMat;
         }
 
         // Gateway of India Landmark at Colaba / Churchgate (South)

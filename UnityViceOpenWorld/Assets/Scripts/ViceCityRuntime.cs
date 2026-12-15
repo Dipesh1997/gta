@@ -67,6 +67,9 @@ namespace ViceOpenWorld
         public GameObject viceSeaplanePrefab;
         public GameObject viceBusPrefab;
         public GameObject viceBoatPrefab;
+        public Texture2D splashScreenTex;
+        private GameObject splashOverlayPanel;
+        private float splashTimer = 2.6f;
         private int rickshawCycleIdx = 0;
         private GameObject circularRadarGo;
         private bool hasDoneDestruction = false;
@@ -188,6 +191,8 @@ namespace ViceOpenWorld
         private bool downHeld;
         private float fireCooldown;
         private float crimeTimer;
+        private float roadSnapTimer;
+        private bool doRoadSnap;
 
         // UI references
         private Text hudStatusText;
@@ -211,6 +216,8 @@ namespace ViceOpenWorld
         private bool isParachuting;
         private Button enterExitBtn;
         private Text enterExitLabel;
+        private Button stationToggleBtn;
+        private Text stationToggleLabel;
         private RectTransform joyHandle;
         private RectTransform joyBg;
 
@@ -222,6 +229,22 @@ namespace ViceOpenWorld
 
         private List<GameObject> waterRings = new List<GameObject>();
         private List<Transform> localTrains = new List<Transform>();
+        private Transform ridingTrain;
+        private readonly float[] stationZs = { 340f, 170f, 45f, -150f, -340f };
+        private readonly string[] stationNames = { "BORIVALI", "ANDHERI", "BANDRA", "DADAR", "CHURCHGATE" };
+        private float[] trainStopTimers = new float[4];
+        private int[] trainLastStopIdx = new int[] { -1, -1, -1, -1 };
+        private GameObject trainPromptPanel;
+        private Text trainPromptText;
+        private Transform promptedTrain;
+        private bool trainPromptDismissed;
+        private GameObject simulatePanel;
+        private bool simActive;
+        private int simStage;
+        private float simTimer;
+        private float simTotalTimer;
+        private int simWpIdx;
+        private bool inBridgeAir;
 
         [System.Serializable]
         public class VehicleEntry
@@ -254,9 +277,13 @@ namespace ViceOpenWorld
 
         void Start()
         {
+            Application.targetFrameRate = 60;
+            QualitySettings.vSyncCount = 0;
+            QualitySettings.shadowDistance = 55f;
             softParticleTex = CreateSoftParticleTexture();
             proceduralBumpTex = CreateProceduralNormalMap();
             if (mainCam == null) mainCam = Camera.main;
+            if (mainCam != null) mainCam.farClipPlane = 360f;
             if (player == null) BuildCityWorld();
             if (player != null) charCtrl = player.GetComponent<CharacterController>();
 
@@ -273,7 +300,8 @@ namespace ViceOpenWorld
                 var rotorList = new List<Transform>();
                 foreach (Transform t in v.GetComponentsInChildren<Transform>())
                 {
-                    if (t.name.Contains("Rotor")) rotorList.Add(t);
+                    string tn = t.name.ToLowerInvariant();
+                    if (tn.Contains("rotor") || tn.Contains("prop") || tn.Contains("blade")) rotorList.Add(t);
                 }
                 entry.rotors = rotorList.ToArray();
                 vehicles.Add(entry);
@@ -303,11 +331,23 @@ namespace ViceOpenWorld
         void Update()
         {
             float dt = Time.deltaTime;
+            if (splashOverlayPanel != null && splashOverlayPanel.activeSelf)
+            {
+                splashTimer -= dt;
+                if (splashTimer <= 0f)
+                {
+                    splashOverlayPanel.SetActive(false);
+                    if (charSelectPanel != null) charSelectPanel.SetActive(true);
+                }
+            }
             if (fireCooldown > 0f) fireCooldown -= dt;
             if (aimHoldTimer > 0f) aimHoldTimer -= dt;
             if (recoilTimer > 0f) recoilTimer -= dt;
             if (manualCamTimer > 0f) manualCamTimer -= dt;
             if (trafficStopTimer > 0f) trafficStopTimer -= dt;
+            roadSnapTimer -= dt;
+            doRoadSnap = roadSnapTimer <= 0f;
+            if (doRoadSnap) roadSnapTimer = 0.25f;
 
             if (introDoorTimer > 0f)
             {
@@ -358,13 +398,8 @@ namespace ViceOpenWorld
             {
                 var nc = npcCars[i];
                 if (nc.root == null || nc.hijacked) continue;
-                if (nc.stopTimer > 0f) { nc.stopTimer -= dt; continue; }
-                nc.root.position += nc.root.forward * nc.speed * dt;
-                float dz = nc.root.position.z - playerSpawnPos.z;
-                if (dz > 280f) nc.root.position = new Vector3(nc.root.position.x, nc.root.position.y, playerSpawnPos.z - 280f);
-                else if (dz < -280f) nc.root.position = new Vector3(nc.root.position.x, nc.root.position.y, playerSpawnPos.z + 280f);
-
-                if (currentVehicle == null && fallTimer <= 0f && player != null && Vector3.Distance(player.position, nc.root.position) < 2.35f)
+                // Cars stay parked unless Simulate mode is active (no automatic driving through buildings)
+                if (currentVehicle == null && fallTimer <= 0f && player != null && Vector3.Distance(player.position, nc.root.position) < 2.0f)
                     TriggerPlayerFall(nc.root.position);
             }
             for (int i = 0; i < petDogs.Count; i++)
@@ -380,11 +415,7 @@ namespace ViceOpenWorld
             {
                 var c = trafficCars[i];
                 if (c == null) continue;
-                if (trafficStopTimer > 0f) continue;
-                c.position += c.forward * 5.2f * dt;
-                if (c.position.z > 200f) c.position = new Vector3(c.position.x, c.position.y, -200f);
-                else if (c.position.z < -200f) c.position = new Vector3(c.position.x, c.position.y, 200f);
-                if (currentVehicle == null && fallTimer <= 0f && player != null && Vector3.Distance(player.position, c.position) < 2.35f)
+                if (currentVehicle == null && fallTimer <= 0f && player != null && Vector3.Distance(player.position, c.position) < 2.0f)
                     TriggerPlayerFall(c.position);
             }
             if (currentVehicle == null && fallTimer <= 0f && player != null)
@@ -417,15 +448,70 @@ namespace ViceOpenWorld
                 p.position += p.forward * 1.25f * dt;
                 if (Vector3.Distance(p.position, playerSpawnPos) > 160f) p.Rotate(0f, 180f, 0f);
             }
-            for (int i = 0; i < localTrains.Count; i++)
+            bool anyTrainStoppedNearPlayer = false;
+            for (int i = 0; i < localTrains.Count && i < trainStopTimers.Length; i++)
             {
                 var tr = localTrains[i];
                 if (tr == null) continue;
-                tr.position += tr.forward * 11f * dt;
+                if (trainStopTimers[i] > 0f)
+                {
+                    trainStopTimers[i] -= dt;
+                    if (ridingTrain == null && currentVehicle == null && player != null && Vector3.Distance(player.position, tr.position) < 38f)
+                    {
+                        anyTrainStoppedNearPlayer = true;
+                        promptedTrain = tr;
+                        if (trainPromptPanel != null && !trainPromptDismissed)
+                        {
+                            trainPromptPanel.SetActive(true);
+                            int sIdx = Mathf.Clamp(trainLastStopIdx[i], 0, stationNames.Length - 1);
+                            if (trainPromptText != null)
+                                trainPromptText.text = $"TRAIN AT {stationNames[sIdx]} STATION\nBoard Train for Top-View City Ride? ({Mathf.CeilToInt(trainStopTimers[i])}s)";
+                        }
+                    }
+                    continue;
+                }
+                tr.position += tr.forward * 26f * dt;
+                for (int s = 0; s < stationZs.Length; s++)
+                {
+                    if (Mathf.Abs(tr.position.z - (playerSpawnPos.z + stationZs[s])) < 3.5f && trainLastStopIdx[i] != s)
+                    {
+                        trainStopTimers[i] = 10.0f;
+                        trainLastStopIdx[i] = s;
+                        trainPromptDismissed = false;
+                        break;
+                    }
+                }
                 float dz = tr.position.z - playerSpawnPos.z;
-                if (dz > 360f) tr.position = new Vector3(tr.position.x, tr.position.y, playerSpawnPos.z - 360f);
-                else if (dz < -360f) tr.position = new Vector3(tr.position.x, tr.position.y, playerSpawnPos.z + 360f);
+                if (dz > 260f) { tr.position = new Vector3(tr.position.x, tr.position.y, playerSpawnPos.z - 260f); trainLastStopIdx[i] = -1; }
+                else if (dz < -260f) { tr.position = new Vector3(tr.position.x, tr.position.y, playerSpawnPos.z + 260f); trainLastStopIdx[i] = -1; }
             }
+            if (!anyTrainStoppedNearPlayer)
+            {
+                trainPromptDismissed = false;
+                if (trainPromptPanel != null && trainPromptPanel.activeSelf) trainPromptPanel.SetActive(false);
+            }
+            if (ridingTrain != null && player != null)
+                player.position = ridingTrain.position + Vector3.up * 2.2f;
+            if (stationToggleBtn != null)
+            {
+                bool showStBtn = false;
+                if (player != null && currentVehicle == null && ridingTrain == null)
+                {
+                    float dxRail = Mathf.Abs(player.position.x - (playerSpawnPos.x - 42f));
+                    bool nearAnyStZ = false;
+                    foreach (float sz in stationZs)
+                        if (Mathf.Abs(player.position.z - (playerSpawnPos.z + sz)) < 34f) { nearAnyStZ = true; break; }
+                    if (nearAnyStZ && dxRail < 38f)
+                    {
+                        showStBtn = true;
+                        if (stationToggleLabel != null)
+                            stationToggleLabel.text = dxRail < 13f ? "EXIT STATION" : "ENTER STATION";
+                    }
+                }
+                if (stationToggleBtn.gameObject.activeSelf != showStBtn)
+                    stationToggleBtn.gameObject.SetActive(showStBtn);
+            }
+            if (simActive) UpdateSimulation(dt);
             for (int i = 0; i < skyClouds.Count; i++)
             {
                 var cl = skyClouds[i];
@@ -485,45 +571,57 @@ namespace ViceOpenWorld
                 if (v.kind == "Heli" || v.kind == "Plane")
                 {
                     float climb = (upHeld ? 1f : 0f) - (downHeld ? 1f : 0f);
-                    move.y += climb * 16f * dt;
+                    if (v.kind == "Heli" && Mathf.Abs(throttle) > 0.1f && v.root.transform.position.y < 3.0f && climb >= 0f)
+                        climb = Mathf.Max(climb, 0.35f); // auto hover-lift on throttle so heli takes off smoothly
+                    move.y += climb * 18f * dt;
                     Vector3 pos = v.root.transform.position + move;
-                    if (move.sqrMagnitude > 0.001f && Physics.Raycast(v.root.transform.position, move.normalized, out RaycastHit airHit, move.magnitude + 3.2f))
+                    if (pos.y > 2.8f && Mathf.Abs(v.speed) > 2.5f)
                     {
-                        if (!airHit.collider.transform.IsChildOf(v.root.transform))
+                        Vector3 fwdDir = v.root.transform.forward * Mathf.Sign(v.speed);
+                        if (Physics.Raycast(v.root.transform.position + Vector3.up * 1.4f, fwdDir, out RaycastHit airHit, Mathf.Abs(v.speed) * dt + 2.6f))
                         {
-                            if (Mathf.Abs(v.speed) > 4f)
-                                ApplyVehicleCrash(v);
-                            v.speed = -v.speed * 0.35f;
-                            pos = v.root.transform.position;
+                            if (!airHit.collider.transform.IsChildOf(v.root.transform))
+                            {
+                                if (Mathf.Abs(v.speed) > 6f)
+                                    ApplyVehicleCrash(v);
+                                v.speed = -v.speed * 0.35f;
+                                pos = new Vector3(v.root.transform.position.x, pos.y, v.root.transform.position.z);
+                            }
                         }
                     }
-                    pos.y = Mathf.Clamp(pos.y, 1.0f, 120f);
+                    float minHeliY = v.kind == "Heli" ? SnapHeliRoofOrGround(pos, v.root) + 0.05f : (SnapGround(pos).y + 0.02f);
+                    pos.y = Mathf.Clamp(pos.y, minHeliY, 120f);
                     v.root.transform.position = pos;
                 }
                 else
                 {
                     Vector3 pos = v.root.transform.position + move;
-                    float groundY = v.baseY > 0.01f ? v.baseY : (v.kind == "Boat" ? 0.2f : 0.55f);
+                    float groundY = (v.kind == "Car" || v.kind == "Bike") ? (SnapHeliRoofOrGround(pos, v.root) + 0.04f) : (v.baseY > 0.01f ? v.baseY : 0.2f);
 
-                    // Stunt Ramp Launch
+                    // Bridge Slope & Mid-Bridge Air Stunt Physics (no static stunt ramps)
                     if (v.kind == "Car" || v.kind == "Bike")
                     {
-                        foreach (var rbnd in stuntRampBounds)
+                        if (pos.y > groundY + 1.1f && Mathf.Abs(v.speed) > 14f && !inBridgeAir)
                         {
-                            if (rbnd.Contains(pos) && Mathf.Abs(v.speed) > 12f && vehVelY <= 0.1f)
-                            {
-                                vehVelY = 13.5f;
-                                stuntsCompleted++;
-                                cash += 1000;
-                                missionText = "• STUNT JUMP BONUS +$1,000!";
-                                break;
-                            }
+                            inBridgeAir = true;
+                            vehVelY = Mathf.Max(vehVelY, 5.5f);
                         }
-                        if (vehVelY > 0f || pos.y > groundY + 0.05f)
+                        if (vehVelY > 0f || pos.y > groundY + 0.08f)
                         {
                             vehVelY -= 22f * dt;
                             pos.y += vehVelY * dt;
-                            if (pos.y <= groundY) { pos.y = groundY; vehVelY = 0f; }
+                            if (pos.y <= groundY)
+                            {
+                                pos.y = groundY;
+                                if (inBridgeAir)
+                                {
+                                    inBridgeAir = false;
+                                    stuntsCompleted++;
+                                    cash += 1500;
+                                    missionText = "• BRIDGE AIR STUNT LANDING +$1,500!";
+                                }
+                                vehVelY = 0f;
+                            }
                         }
                         else pos.y = groundY;
 
@@ -685,6 +783,18 @@ namespace ViceOpenWorld
         void UpdateCamera(float dt)
         {
             if (mainCam == null || player == null) return;
+            if (ridingTrain != null)
+            {
+                camYaw = Mathf.LerpAngle(camYaw, ridingTrain.eulerAngles.y + 18f, 3.5f * dt);
+                camPitch = Mathf.Lerp(camPitch, 68f, 4.0f * dt);
+                Vector3 tPivot = ridingTrain.position + Vector3.up * 2.0f - ridingTrain.forward * 12f;
+                Quaternion tRot = Quaternion.Euler(camPitch, camYaw, 0f);
+                Vector3 tDes = tPivot - (tRot * Vector3.forward) * 44f;
+                mainCam.transform.position = Vector3.Lerp(mainCam.transform.position, tDes, 8f * dt);
+                mainCam.transform.LookAt(tPivot);
+                if (skyDome != null) skyDome.transform.position = mainCam.transform.position;
+                return;
+            }
             if (currentVehicle != null && manualCamTimer <= 0f)
             {
                 camYaw = Mathf.LerpAngle(camYaw, currentVehicle.root.transform.eulerAngles.y, 4.5f * dt);
@@ -1257,8 +1367,285 @@ namespace ViceOpenWorld
             Destroy(go, 1.2f);
         }
 
+        void TeleportPlayerSafe(Vector3 targetPos)
+        {
+            if (player == null) return;
+            if (charCtrl != null) charCtrl.enabled = false;
+            player.position = targetPos;
+            if (charCtrl != null) charCtrl.enabled = true;
+        }
+
+        void StartStationTrainScene()
+        {
+            if (ridingTrain != null) ToggleEnterExitVehicle();
+            if (currentVehicle != null) ToggleEnterExitVehicle();
+            simActive = true;
+            simStage = 2;
+            simTimer = 0f;
+            simTotalTimer = 40f;
+            simWpIdx = 0;
+            if (player != null)
+            {
+                player.gameObject.SetActive(true);
+                TeleportPlayerSafe(SnapGround(playerSpawnPos + new Vector3(-20f, 0f, 45f)) + Vector3.up * 0.25f);
+            }
+            missionText = "• SCENE 1/5: WALKING TO BANDRA STATION";
+        }
+
+        void StartWholeMapSimulation()
+        {
+            if (ridingTrain != null) ToggleEnterExitVehicle();
+            if (currentVehicle != null) ToggleEnterExitVehicle();
+            simActive = true;
+            simStage = 0;
+            simTimer = 0f;
+            simTotalTimer = 0f;
+            simWpIdx = 0;
+            CallVehicle("Heli");
+            if (vehicles.Count > 0)
+            {
+                currentVehicle = vehicles[vehicles.Count - 1];
+                if (player != null) player.gameObject.SetActive(false);
+                UpdateControlGroups();
+            }
+            missionText = "• SIMULATE 1/4: SCENIC HELICOPTER TOUR (60s)";
+        }
+
+        void UpdateSimulation(float dt)
+        {
+            simTimer += dt;
+            simTotalTimer += dt;
+            Vector3 nearStationLanding = playerSpawnPos + new Vector3(0f, 0f, -30f);
+            Vector3 carDropNearBandra = playerSpawnPos + new Vector3(-18f, 0f, 20f);
+            Vector3 bandraPlatformSpot = playerSpawnPos + new Vector3(-34f, 0f, 45f);
+            Transform southTrain = (localTrains.Count > 1 && localTrains[1] != null) ? localTrains[1] : (localTrains.Count > 0 ? localTrains[0] : null);
+
+            if (simStage == 0)
+            {
+                if (currentVehicle == null || currentVehicle.kind != "Heli") { simActive = false; return; }
+                Transform ht = currentVehicle.root.transform;
+                Vector3[] heliWps = {
+                    playerSpawnPos + new Vector3(210f, 38f, 60f),
+                    playerSpawnPos + new Vector3(130f, 38f, -120f),
+                    playerSpawnPos + new Vector3(-160f, 38f, -110f),
+                    new Vector3(nearStationLanding.x, 34f, nearStationLanding.z)
+                };
+                Vector3 target = heliWps[Mathf.Clamp(simWpIdx, 0, heliWps.Length - 1)];
+                Vector3 dir = target - ht.position;
+                if (dir.magnitude > 6f && simTimer < 22f)
+                {
+                    Vector3 flat = new Vector3(dir.x, 0f, dir.z);
+                    if (flat.sqrMagnitude > 0.1f)
+                        ht.rotation = Quaternion.Slerp(ht.rotation, Quaternion.LookRotation(flat), 2.8f * dt);
+                    ht.position += dir.normalized * 24f * dt;
+                }
+                else if (simWpIdx < heliWps.Length - 1 && simTimer < 22f)
+                {
+                    simWpIdx++;
+                }
+                else
+                {
+                    simStage = 1;
+                    simTimer = 0f;
+                    simWpIdx = 0;
+                    missionText = "• SIMULATE: LANDING & DRIVING CAR TO STATION";
+                }
+            }
+            else if (simStage == 1)
+            {
+                if (currentVehicle != null && currentVehicle.kind == "Heli")
+                {
+                    Transform ht = currentVehicle.root.transform;
+                    float gY = SnapHeliRoofOrGround(ht.position, currentVehicle.root) + 0.05f;
+                    if (ht.position.y > gY + 0.5f)
+                        ht.position = Vector3.MoveTowards(ht.position, new Vector3(ht.position.x, gY, ht.position.z), 12f * dt);
+                    else
+                    {
+                        ToggleEnterExitVehicle();
+                        CallVehicle("OtakuSedan");
+                        if (vehicles.Count > 0)
+                        {
+                            currentVehicle = vehicles[vehicles.Count - 1];
+                            currentVehicle.root.transform.position = SnapGround(playerSpawnPos + new Vector3(0f, 0f, -20f)) + Vector3.up * 0.04f;
+                            currentVehicle.root.transform.rotation = Quaternion.identity;
+                            if (player != null) player.gameObject.SetActive(false);
+                            UpdateControlGroups();
+                        }
+                    }
+                }
+                else if (currentVehicle != null)
+                {
+                    Transform ct = currentVehicle.root.transform;
+                    Vector3[] carWps = {
+                        playerSpawnPos + new Vector3(0f, 0f, 20f),
+                        playerSpawnPos + new Vector3(0f, 0f, 140f),
+                        playerSpawnPos + new Vector3(0f, 0f, 20f),
+                        carDropNearBandra
+                    };
+                    Vector3 tgt = carWps[Mathf.Clamp(simWpIdx, 0, carWps.Length - 1)];
+                    Vector3 toSt = tgt - ct.position;
+                    toSt.y = 0f;
+                    if (toSt.magnitude > 4.5f && simTimer < 20f)
+                    {
+                        Vector3 driveDir = toSt.normalized;
+                        if (Physics.Raycast(ct.position + Vector3.up * 0.85f, driveDir, out RaycastHit obsHit, 5.5f))
+                        {
+                            if (!obsHit.collider.transform.IsChildOf(ct) && obsHit.normal.y < 0.65f)
+                            {
+                                Vector3 side = Vector3.Cross(Vector3.up, driveDir);
+                                driveDir = (driveDir + side * 1.1f).normalized;
+                            }
+                        }
+                        ct.rotation = Quaternion.Slerp(ct.rotation, Quaternion.LookRotation(driveDir), 5f * dt);
+                        Vector3 np = ct.position + driveDir * 13f * dt;
+                        np.y = SnapGround(np).y + 0.04f;
+                        ct.position = np;
+                    }
+                    else if (simWpIdx < carWps.Length - 1 && simTimer < 20f)
+                    {
+                        simWpIdx++;
+                    }
+                    else
+                    {
+                        ToggleEnterExitVehicle(); // exit car some distance from station
+                        simStage = 2;
+                        simTimer = 0f;
+                        missionText = "• SCENE 1/5: WALKING TO BANDRA STATION";
+                    }
+                }
+            }
+            else if (simStage == 2) // Person walking out some distance to Bandra station
+            {
+                if (player == null) { simActive = false; return; }
+                Vector3 toPlat = bandraPlatformSpot - player.position;
+                toPlat.y = 0f;
+                if (toPlat.magnitude > 1.5f && simTimer < 6f)
+                {
+                    player.rotation = Quaternion.Slerp(player.rotation, Quaternion.LookRotation(toPlat), 8f * dt);
+                    if (charCtrl != null) charCtrl.Move(toPlat.normalized * 3.8f * dt);
+                    walkPhase += dt * 8f;
+                    camYaw = Mathf.LerpAngle(camYaw, -90f, 3f * dt);
+                    camPitch = Mathf.Lerp(camPitch, 14f, 3f * dt);
+                }
+                else
+                {
+                    // Place arriving train 52m to the Right (+Z) so it glides Right -> Left into Bandra
+                    if (southTrain != null)
+                        southTrain.position = new Vector3(playerSpawnPos.x - 42f - 2.65f, southTrain.position.y, playerSpawnPos.z + 45f + 52f);
+                    simStage = 3;
+                    simTimer = 0f;
+                    missionText = "• SCENE 2/5: STANDING AT STATION — TRAIN ARRIVING R->L";
+                }
+            }
+            else if (simStage == 3) // Standing at station watching train arrive Right-to-Left, then press Board
+            {
+                if (player != null) player.rotation = Quaternion.Slerp(player.rotation, Quaternion.LookRotation(Vector3.left), 6f * dt);
+                camYaw = Mathf.LerpAngle(camYaw, -90f, 5f * dt);
+                camPitch = Mathf.Lerp(camPitch, 14f, 5f * dt);
+                if (southTrain != null)
+                {
+                    float stopZ = playerSpawnPos.z + 45f;
+                    if (southTrain.position.z > stopZ + 1.5f)
+                    {
+                        for (int ti = 0; ti < trainStopTimers.Length; ti++) trainStopTimers[ti] = 0f;
+                    }
+                    else if (simTimer > 3.5f)
+                    {
+                        ridingTrain = southTrain;
+                        if (player != null) player.gameObject.SetActive(false);
+                        UpdateControlGroups();
+                        simStage = 4;
+                        simTimer = 0f;
+                        missionText = "• SCENE 3/5: BOARDED TRAIN — TOP VIEW SCROLLING";
+                    }
+                }
+            }
+            else if (simStage == 4) // Train Top-View scrolling through city to Dadar Station (Z = -150)
+            {
+                if (ridingTrain == null) { simActive = false; return; }
+                for (int ti = 0; ti < trainStopTimers.Length; ti++) trainStopTimers[ti] = 0f;
+                if (ridingTrain.position.z <= playerSpawnPos.z - 150f || simTimer > 11f)
+                {
+                    // Exit at Dadar Station East platform edge (clear unobstructed R->L view of departing train)
+                    ridingTrain = null;
+                    if (player != null)
+                    {
+                        player.gameObject.SetActive(true);
+                        TeleportPlayerSafe(SnapGround(playerSpawnPos + new Vector3(-34.5f, 0f, -150f)) + Vector3.up * 0.25f);
+                        player.rotation = Quaternion.LookRotation(Vector3.left);
+                    }
+                    UpdateControlGroups();
+                    camYaw = -90f;
+                    camPitch = 12f;
+                    camDistance = 6.2f;
+                    simStage = 5;
+                    simTimer = 0f;
+                    missionText = "• SCENE 4/5: EXITED AT DADAR — TRAIN SLIDING R->L TO NEXT STATION";
+                }
+            }
+            else if (simStage == 5) // Outside view watching train slide Right-to-Left further toward Churchgate
+            {
+                for (int ti = 0; ti < trainStopTimers.Length; ti++) trainStopTimers[ti] = 0f;
+                camYaw = Mathf.LerpAngle(camYaw, -90f, 5f * dt);
+                camPitch = Mathf.Lerp(camPitch, 12f, 5f * dt);
+                if (simTimer > 4.5f)
+                {
+                    simActive = false;
+                    simStage = 0;
+                    ridingTrain = null;
+                    currentVehicle = null;
+                    joyInput = Vector2.zero;
+                    sprintHeld = false; gasHeld = false; brakeHeld = false; upHeld = false; downHeld = false;
+                    camPitch = 16f;
+                    camDistance = 5.4f;
+                    manualCamTimer = 0f;
+                    if (player != null)
+                    {
+                        player.gameObject.SetActive(true);
+                        TeleportPlayerSafe(SnapGround(playerSpawnPos + new Vector3(-18f, 0f, -150f)) + Vector3.up * 0.25f);
+                    }
+                    UpdateControlGroups();
+                    missionText = "• SIMULATION COMPLETE: FULL MAP & STATION SCENE DONE!";
+                }
+            }
+        }
+
+        void ToggleEnterExitStation()
+        {
+            if (player == null || currentVehicle != null || ridingTrain != null) return;
+            float railX = playerSpawnPos.x - 42f;
+            float dxRail = Mathf.Abs(player.position.x - railX);
+            if (dxRail < 13f)
+            {
+                // Currently inside station -> Exit to clear street outside
+                TeleportPlayerSafe(SnapGround(new Vector3(railX + 24f, 0f, player.position.z)) + Vector3.up * 0.25f);
+                missionText = "• EXITED STATION TO STREET";
+            }
+            else
+            {
+                // Outside near station -> Enter clear platform edge facing West (R->L train view)
+                TeleportPlayerSafe(SnapGround(new Vector3(railX + 7.5f, 0f, player.position.z)) + Vector3.up * 0.25f);
+                player.rotation = Quaternion.LookRotation(Vector3.left);
+                camYaw = -90f; camPitch = 12f;
+                missionText = "• ENTERED STATION — WATCH TRAINS R->L OR TAP BOARD";
+            }
+        }
+
         public void ToggleEnterExitVehicle()
         {
+            if (ridingTrain != null)
+            {
+                if (player != null)
+                {
+                    player.gameObject.SetActive(true);
+                    TeleportPlayerSafe(SnapGround(ridingTrain.position + Vector3.right * 22f) + Vector3.up * 0.25f);
+                }
+                ridingTrain = null;
+                camPitch = 16f;
+                camDistance = 5.4f;
+                UpdateControlGroups();
+                return;
+            }
             if (currentVehicle != null)
             {
                 bool wasAir = currentVehicle.kind == "Heli" || currentVehicle.kind == "Plane";
@@ -1284,6 +1671,7 @@ namespace ViceOpenWorld
             float bestDist = 8.5f;
             foreach (var v in vehicles)
             {
+                if (v == null || v.root == null) continue;
                 float d = Vector3.Distance(player.position, v.root.transform.position);
                 if (d < bestDist) { bestDist = d; best = v; }
             }
@@ -1292,17 +1680,42 @@ namespace ViceOpenWorld
                 currentVehicle = best;
                 if (best.kind != "Bike") player.gameObject.SetActive(false);
                 UpdateControlGroups();
+                return;
+            }
+            // Allow boarding Mumbai Local Train from stations or near the railway tracks
+            if (localTrains.Count > 0 && Mathf.Abs(player.position.x - (playerSpawnPos.x - 42f)) < 26f)
+            {
+                Transform bestTrain = null;
+                float bestTDist = float.MaxValue;
+                foreach (var tr in localTrains)
+                {
+                    if (tr == null) continue;
+                    float td = Vector3.Distance(player.position, tr.position);
+                    if (td < bestTDist) { bestTDist = td; bestTrain = tr; }
+                }
+                if (bestTrain != null)
+                {
+                    ridingTrain = bestTrain;
+                    player.gameObject.SetActive(false);
+                    missionText = "• BOARDED LOCAL TRAIN — TOP VIEW ACROSS CITY";
+                    UpdateControlGroups();
+                }
             }
         }
 
         void UpdateControlGroups()
         {
             bool inVeh = currentVehicle != null;
+            bool onTrain = ridingTrain != null;
             bool isAir = inVeh && (currentVehicle.kind == "Heli" || currentVehicle.kind == "Plane");
-            if (onFootGroup != null) onFootGroup.SetActive(!inVeh);
+            if (onFootGroup != null) onFootGroup.SetActive(!inVeh && !onTrain);
             if (vehicleGroup != null) vehicleGroup.SetActive(inVeh);
             if (heliGroup != null) heliGroup.SetActive(isAir);
-            if (enterExitLabel != null) enterExitLabel.text = inVeh ? "EXIT" : "DRIVE";
+            if (enterExitLabel != null)
+            {
+                bool nearRail = !inVeh && !onTrain && player != null && Mathf.Abs(player.position.x - (playerSpawnPos.x - 42f)) < 26f;
+                enterExitLabel.text = (inVeh || onTrain) ? "EXIT" : (nearRail ? "BOARD" : "DRIVE");
+            }
         }
 
         public void DeployParachute()
@@ -1385,7 +1798,7 @@ namespace ViceOpenWorld
                     else if (dz > -240f) zone = "Dadar";
                     else zone = "Churchgate";
                 }
-                hudStatusText.text = currentVehicle != null ? $"{currentVehicle.kind} • {zone} • VEH {currentVehicle.vehHealth:F0}% ({Mathf.Abs(Mathf.RoundToInt(currentVehicle.speed * 3.2f))} km/h)" : $"On Foot • Mumbai ({zone})";
+                hudStatusText.text = ridingTrain != null ? $"Local Train • {zone} • Top View (Tap EXIT)" : (currentVehicle != null ? $"{currentVehicle.kind} • {zone} • VEH {currentVehicle.vehHealth:F0}% ({Mathf.Abs(Mathf.RoundToInt(currentVehicle.speed * 3.2f))} km/h)" : $"On Foot • Mumbai ({zone})");
                 if (fullMapPlayerDot != null && player != null)
                 {
                     float mx = Mathf.Clamp((player.position.x - playerSpawnPos.x) * 0.45f, -220f, 220f);
@@ -1438,7 +1851,14 @@ namespace ViceOpenWorld
                 {
                     var house = Instantiate(entryHousePrefab, housePos, Quaternion.Euler(0, 90f, 0));
                     UpgradeMaterialsToUrp(house);
-                    house.transform.localScale = Vector3.one * 1.25f;
+                    var hRends = house.GetComponentsInChildren<Renderer>(true);
+                    if (hRends.Length > 0)
+                    {
+                        Bounds hb = hRends[0].bounds;
+                        for (int ri = 1; ri < hRends.Length; ri++) hb.Encapsulate(hRends[ri].bounds);
+                        if (hb.size.y > 0.1f && hb.size.y < 7.2f)
+                            house.transform.localScale *= (7.2f / hb.size.y);
+                    }
                     foreach (var col in house.GetComponentsInChildren<Collider>(true))
                         Destroy(col); // make house interior & doorway 100% roamable!
                 }
@@ -1446,7 +1866,7 @@ namespace ViceOpenWorld
                 {
                     var door = Instantiate(entryDoorPrefab, housePos + new Vector3(4.9f, 0f, 1.0f), Quaternion.identity);
                     UpgradeMaterialsToUrp(door);
-                    door.transform.localScale = Vector3.one * 1.3f;
+                    FitToHeight(door, 2.3f);
                     foreach (var col in door.GetComponentsInChildren<Collider>(true))
                         Destroy(col);
                     introDoorTransform = door.transform;
@@ -1454,12 +1874,13 @@ namespace ViceOpenWorld
                 // Spawn 3D Armor Plate Pickups from Battle Royale UI asset pack
                 if (armourPlatePrefab != null)
                 {
-                    Vector3[] apPos = { playerSpawnPos + new Vector3(-6f, 0.9f, 2f), playerSpawnPos + new Vector3(6.5f, 0.9f, 14f) };
+                    Vector3[] apPos = { playerSpawnPos + new Vector3(-6f, 0f, 2f), playerSpawnPos + new Vector3(6.5f, 0f, 14f) };
                     foreach (var p in apPos)
                     {
-                        var ap = Instantiate(armourPlatePrefab, p, Quaternion.identity);
+                        var ap = Instantiate(armourPlatePrefab, SnapGround(p), Quaternion.identity);
                         UpgradeMaterialsToUrp(ap);
-                        ap.transform.localScale = Vector3.one * 1.8f;
+                        ap.transform.localScale = Vector3.one * 0.65f;
+                        AlignToRoad(ap, 0.2f);
                         armorPickups.Add(ap);
                     }
                 }
@@ -1480,23 +1901,26 @@ namespace ViceOpenWorld
                     {
                         var dp = destructibleAssetPrefabs[ds % destructibleAssetPrefabs.Length];
                         if (dp == null) continue;
-                        var dobj = Instantiate(dp, SnapGround(dSpots[ds]) + Vector3.up * 0.05f, Quaternion.Euler(0, ds * 45f, 0));
+                        var dobj = Instantiate(dp, SnapGround(dSpots[ds]), Quaternion.Euler(0, ds * 45f, 0));
                         UpgradeMaterialsToUrp(dobj);
-                        dobj.transform.localScale = Vector3.one * 1.45f;
+                        dobj.transform.localScale = Vector3.one * (dp.name.ToLowerInvariant().Contains("shed") ? 1.25f : 0.85f);
+                        AlignToRoad(dobj, 0.02f);
                         if (dobj.GetComponentInChildren<Collider>() == null)
                             dobj.AddComponent<BoxCollider>().size = new Vector3(1.8f, 1.8f, 1.8f);
                         explosiveBarrels.Add(dobj);
                     }
                 }
 
-                // Spawn Player (Jason / Lucia) jumping straight into Vice City 2026 Boulevard!
-                player = CreateDetailedPlayer(playerSpawnPos + new Vector3(-6.5f, 0.1f, -2f));
+                // Spawn Player (Jason / Lucia) cleanly on top of the surface!
+                player = CreateDetailedPlayer(SnapGround(playerSpawnPos + new Vector3(-6.5f, 0f, -2f)) + Vector3.up * 0.25f);
+                camYaw = 10f; camPitch = 16f;
 
                 // Don't flood spawn with dozens of parked cars: place 1 starter Auto Rickshaw + 1 Superbike nearby,
                 // and spawn NPCs driving different vehicles on the roads that the player can punch/stop & steal!
                 SpawnAutoRickshaw("Auto_Rickshaw_Starter", playerSpawnPos + new Vector3(-3.6f, 0.55f, 6f), 15f);
                 GameObject starterBike = (allBikePrefabs != null && allBikePrefabs.Length > 0 && allBikePrefabs[0] != null) ? allBikePrefabs[0] : motoPrefab;
                 SpawnBike("NakedBike_Starter", playerSpawnPos + new Vector3(3.6f, 0.55f, 4f), Color.cyan, starterBike);
+                SpawnHeli("Starter_Heli", playerSpawnPos + new Vector3(19f, 0.05f, 34f));
 
                 // NPC-driven vehicles moving along Mumbai roads (punch or shoot to slow/stop driver & steal!)
                 for (int nv = 0; nv < 8; nv++)
@@ -1530,9 +1954,9 @@ namespace ViceOpenWorld
                 for (int dg = 0; dg < 5; dg++)
                     SpawnPetDog("PetDog_" + dg, playerSpawnPos + new Vector3((dg % 2 == 0 ? -9.5f : 9.5f), 0.1f, -15f + dg * 18f), dg * 72f);
 
-                // 2 Moving Mumbai Western Railway Local Trains (Borivali <-> Churchgate)
-                localTrains.Add(SpawnMumbaiLocalTrain("Mumbai_Local_North", new Vector3(playerSpawnPos.x - 42f + 2.65f, playerSpawnPos.y + 0.1f, playerSpawnPos.z - 80f), 0f));
-                localTrains.Add(SpawnMumbaiLocalTrain("Mumbai_Local_South", new Vector3(playerSpawnPos.x - 42f - 2.65f, playerSpawnPos.y + 0.1f, playerSpawnPos.z + 90f), 180f));
+                // 2 Moving Mumbai Western Railway Local Trains (Borivali <-> Churchgate, 20s cycle both sides)
+                localTrains.Add(SpawnMumbaiLocalTrain("Mumbai_Local_North", new Vector3(playerSpawnPos.x - 42f + 2.65f, playerSpawnPos.y + 0.1f, playerSpawnPos.z - 55f), 0f));
+                localTrains.Add(SpawnMumbaiLocalTrain("Mumbai_Local_South", new Vector3(playerSpawnPos.x - 42f - 2.65f, playerSpawnPos.y + 0.1f, playerSpawnPos.z + 65f), 180f));
                 SpawnHeli("Cartoon_Heli_1", playerSpawnPos + new Vector3(255f, 1.1f, 24f));
                 SpawnHeliVariant("Cartoon_Heli_2", playerSpawnPos + new Vector3(255f, 1.1f, -20f), heli2Prefab ?? heliPrefab);
                 SpawnBoat("Vice_River_Boat", playerSpawnPos + new Vector3(170f, 0.0f, 10f));
@@ -2295,18 +2719,51 @@ namespace ViceOpenWorld
             }
         }
 
+        static float SnapHeliRoofOrGround(Vector3 p, GameObject selfRoot)
+        {
+            var hits = Physics.RaycastAll(new Vector3(p.x, p.y + 4.0f, p.z), Vector3.down, p.y + 15f);
+            float bestY = 0.02f;
+            foreach (var h in hits)
+            {
+                if (h.collider == null || h.normal.y < 0.65f) continue;
+                if (selfRoot != null && h.collider.transform.IsChildOf(selfRoot.transform)) continue;
+                string hn = h.collider.gameObject.name.ToLowerInvariant();
+                if (hn.Contains("player") || hn.Contains("npc") || hn.Contains("swat") || hn.Contains("dog") || hn.Contains("armor"))
+                    continue;
+                if (h.point.y <= p.y + 1.5f && h.point.y > bestY) bestY = h.point.y;
+            }
+            return bestY;
+        }
+
         static Vector3 SnapGround(Vector3 p)
         {
             var hits = Physics.RaycastAll(new Vector3(p.x, 30f, p.z), Vector3.down, 70f);
             float bestY = float.MinValue;
             foreach (var h in hits)
             {
+                if (h.collider == null || h.normal.y < 0.65f) continue;
                 string hn = h.collider.gameObject.name.ToLowerInvariant();
-                if (hn.Contains("car") || hn.Contains("heli") || hn.Contains("bike") || hn.Contains("cruiser") || hn.Contains("player") || hn.Contains("swat") || hn.Contains("npc") || hn.Contains("barrel") || hn.Contains("ramp"))
+                if (hn.Contains("car") || hn.Contains("heli") || hn.Contains("bike") || hn.Contains("cruiser") || hn.Contains("player") || hn.Contains("swat") || hn.Contains("npc") || hn.Contains("barrel") || hn.Contains("ramp") || hn.Contains("dog") || hn.Contains("prop") || hn.Contains("taxi") || hn.Contains("rickshaw") || hn.Contains("bus") || hn.Contains("armor") || hn.Contains("crate") || hn.Contains("dumpster"))
                     continue;
-                if (h.point.y > bestY && h.point.y < 5f) bestY = h.point.y;
+                if (h.point.y >= -0.5f && h.point.y < 3.5f && h.point.y > bestY) bestY = h.point.y;
             }
-            return bestY > float.MinValue ? new Vector3(p.x, bestY, p.z) : p;
+            return bestY > float.MinValue ? new Vector3(p.x, bestY + 0.02f, p.z) : new Vector3(p.x, 0.02f, p.z);
+        }
+
+        static void AlignToRoad(GameObject go, float extraY = 0.02f)
+        {
+            if (go == null) return;
+            var cols = go.GetComponentsInChildren<Collider>(true);
+            foreach (var c in cols) c.enabled = false;
+            var rends = go.GetComponentsInChildren<Renderer>(true);
+            if (rends.Length > 0)
+            {
+                Bounds b = rends[0].bounds;
+                for (int i = 1; i < rends.Length; i++) b.Encapsulate(rends[i].bounds);
+                float roadY = SnapGround(go.transform.position).y;
+                go.transform.position += new Vector3(0f, (roadY + extraY) - b.min.y, 0f);
+            }
+            foreach (var c in cols) c.enabled = true;
         }
 
         static void FitCarGltf(GameObject go, float targetLen)
@@ -2324,6 +2781,7 @@ namespace ViceOpenWorld
             if (b.size.y > Mathf.Max(b.size.x, b.size.z) * 1.15f)
             {
                 go.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+                Physics.SyncTransforms();
                 b = rends[0].bounds;
                 foreach (var r in rends) b.Encapsulate(r.bounds);
             }
@@ -2333,12 +2791,30 @@ namespace ViceOpenWorld
                 float s = targetLen / maxDim;
                 go.transform.localScale = Vector3.one * s;
             }
+            Physics.SyncTransforms();
             Bounds b2 = rends[0].bounds;
             foreach (var r in rends) b2.Encapsulate(r.bounds);
+            float maxVehH = targetLen < 2.6f ? 1.25f : (targetLen < 3.5f ? 1.85f : (targetLen <= 5.5f ? 1.65f : (targetLen <= 9.5f ? 3.1f : 3.5f)));
+            float maxVehW = targetLen <= 5.5f ? 2.25f : 4.5f;
+            float shrink = 1f;
+            if (b2.size.y > maxVehH && b2.size.y > 0.05f) shrink = Mathf.Min(shrink, maxVehH / b2.size.y);
+            if (targetLen <= 5.5f && Mathf.Min(b2.size.x, b2.size.z) > maxVehW) shrink = Mathf.Min(shrink, maxVehW / Mathf.Min(b2.size.x, b2.size.z));
+            if (shrink < 0.999f)
+            {
+                go.transform.localScale *= shrink;
+                Physics.SyncTransforms();
+                b2 = rends[0].bounds;
+                foreach (var r in rends) b2.Encapsulate(r.bounds);
+            }
             Transform root = go.transform.parent;
+            if (root != null)
+            {
+                Vector3 g = SnapGround(root.position);
+                root.position = new Vector3(root.position.x, g.y, root.position.z);
+            }
             float rx = root != null ? root.position.x : 0f;
             float rz = root != null ? root.position.z : 0f;
-            float roadY = SnapGround(new Vector3(rx, 0f, rz)).y + 0.01f;
+            float roadY = SnapGround(new Vector3(rx, 0f, rz)).y + 0.02f;
             go.transform.position += new Vector3(rx - b2.center.x, roadY - b2.min.y, rz - b2.center.z);
 
             foreach (var c in cols) c.enabled = true;
@@ -2606,20 +3082,20 @@ namespace ViceOpenWorld
         {
             var root = new GameObject(name);
             root.AddComponent<VehicleMarker>().kind = "Bike";
-            root.transform.position = pos;
+            root.transform.position = SnapGround(pos);
             GameObject chosen = overridePrefab ?? motoPrefab;
             if (chosen != null)
             {
                 var model = Instantiate(chosen, root.transform, false);
                 UpgradeMaterialsToUrp(model);
                 FitCarGltf(model, 2.3f);
-                model.transform.position += Vector3.up * 0.08f; // extra tire clearance above road
                 return root;
             }
             var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
             body.transform.SetParent(root.transform, false);
             body.transform.localScale = new Vector3(0.65f, 0.75f, 2.2f);
             body.GetComponent<Renderer>().material = MakeWorldMat(null, col, 0.9f);
+            AlignToRoad(root, 0.02f);
             return root;
         }
 
@@ -2733,6 +3209,11 @@ namespace ViceOpenWorld
 
         GameObject SpawnBestBus(string name, Vector3 pos, float yaw)
         {
+            if (viceBusPrefab == null)
+            {
+                GameObject fallbackCar = otakuSedanPrefab ?? classicCarPrefab;
+                if (fallbackCar != null) return SpawnPrefabCar(name, pos, yaw, fallbackCar);
+            }
             var root = new GameObject(name);
             root.AddComponent<VehicleMarker>().kind = "Car";
             root.transform.position = SnapGround(pos) + Vector3.up * 0.05f;
@@ -2770,13 +3251,13 @@ namespace ViceOpenWorld
         Transform SpawnMumbaiLocalTrain(string name, Vector3 pos, float yaw)
         {
             var train = new GameObject(name);
-            train.transform.position = pos;
+            train.transform.position = new Vector3(pos.x, SnapGround(pos).y + 0.28f, pos.z);
             train.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
             for (int c = 0; c < 4; c++)
             {
                 var coach = new GameObject("Coach_" + c);
                 coach.transform.SetParent(train.transform, false);
-                coach.transform.localPosition = new Vector3(0f, 0.22f, -c * 21.0f);
+                coach.transform.localPosition = new Vector3(0f, 0f, -c * 25.0f);
 
                 if (trainPrefabs != null && trainPrefabs.Length > 0)
                 {
@@ -2785,7 +3266,21 @@ namespace ViceOpenWorld
                     {
                         var model = Instantiate(prefab, coach.transform, false);
                         UpgradeMaterialsToUrp(model);
-                        FitCarGltf(model, 20.0f);
+                        FitCarGltf(model, 22.0f);
+                        var rList = model.GetComponentsInChildren<Renderer>(true);
+                        if (rList.Length > 0)
+                        {
+                            Bounds tb = rList[0].bounds;
+                            for (int ri = 1; ri < rList.Length; ri++) tb.Encapsulate(rList[ri].bounds);
+                            if (tb.size.y > 0.05f && tb.size.x > 0.05f)
+                            {
+                                float hFactor = 2.75f / tb.size.y; // slightly taller than 1.8m character
+                                float wFactor = tb.size.x < 2.6f ? (2.8f / tb.size.x) : 1f;
+                                Vector3 ls = model.transform.localScale;
+                                model.transform.localScale = new Vector3(ls.x * wFactor, ls.y * hFactor, ls.z);
+                            }
+                        }
+                        AlignToRoad(coach, 0.35f);
                         continue;
                     }
                 }
@@ -2941,6 +3436,25 @@ namespace ViceOpenWorld
             {
                 if (homePagePanel != null) homePagePanel.SetActive(!homePagePanel.activeSelf);
             });
+            CreateActionButton(canvasGo.transform, uiFont, "SIMULATE", new Vector2(1f, 1f), new Vector2(-799, -168), new Vector2(150, 52), new Color(0.18f, 0.62f, 0.28f, 0.94f), () =>
+            {
+                if (simulatePanel != null) simulatePanel.SetActive(!simulatePanel.activeSelf);
+            });
+
+            simulatePanel = CreateCornerPanel(canvasGo.transform, "SimulatePanel", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520, 260), new Color(0.05f, 0.08f, 0.14f, 0.96f));
+            CreateText(simulatePanel.transform, uiFont, "SIMULATE AUTO-PLAY", 26, TextAnchor.UpperCenter, new Color(0.35f, 0.95f, 1f), new Vector2(12, -16), new Vector2(-12, -56));
+            CreateActionButton(simulatePanel.transform, uiFont, "1. WHOLE MAP (HELI -> CAR -> TRAIN)", new Vector2(0.5f, 0.5f), new Vector2(0, 22), new Vector2(460, 58), new Color(0.14f, 0.58f, 0.34f, 0.96f), () =>
+            {
+                simulatePanel.SetActive(false);
+                StartWholeMapSimulation();
+            });
+            CreateActionButton(simulatePanel.transform, uiFont, "2. STATION & TRAIN JOURNEY SCENE", new Vector2(0.5f, 0.5f), new Vector2(0, -46), new Vector2(460, 58), new Color(0.16f, 0.42f, 0.72f, 0.96f), () =>
+            {
+                simulatePanel.SetActive(false);
+                StartStationTrainScene();
+            });
+            CreateActionButton(simulatePanel.transform, uiFont, "CLOSE", new Vector2(0.5f, 0f), new Vector2(0, 16), new Vector2(150, 44), new Color(0.45f, 0.18f, 0.22f, 0.92f), () => simulatePanel.SetActive(false));
+            simulatePanel.SetActive(false);
 
             // Home Page with All Playable Mission Cards
             homePagePanel = CreateCornerPanel(canvasGo.transform, "HomePagePanel", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(780, 520), new Color(0.05f, 0.08f, 0.14f, 0.96f));
@@ -3076,6 +3590,27 @@ namespace ViceOpenWorld
             }
             radarBg.SetActive(hasDoneDestruction);
 
+            // 10-Second Train Boarding Prompt when a train stops at a station near the player
+            trainPromptPanel = CreateCornerPanel(canvasGo.transform, "TrainBoardPrompt", new Vector2(0.5f, 0.5f), new Vector2(0, 70), new Vector2(540, 210), new Color(0.06f, 0.1f, 0.18f, 0.96f));
+            trainPromptText = CreateText(trainPromptPanel.transform, uiFont, "TRAIN AT STATION\nBoard Train for Top-View Ride? (10s)", 22, TextAnchor.UpperCenter, Color.white, new Vector2(18, -16), new Vector2(-18, -110));
+            CreateActionButton(trainPromptPanel.transform, uiFont, "BOARD TRAIN", new Vector2(0.5f, 0f), new Vector2(-120, 18), new Vector2(210, 56), new Color(0.14f, 0.62f, 0.35f, 0.96f), () =>
+            {
+                if (promptedTrain != null && player != null)
+                {
+                    ridingTrain = promptedTrain;
+                    player.gameObject.SetActive(false);
+                    missionText = "• BOARDED LOCAL TRAIN — TOP VIEW ACROSS CITY";
+                    UpdateControlGroups();
+                }
+                trainPromptPanel.SetActive(false);
+            });
+            CreateActionButton(trainPromptPanel.transform, uiFont, "STAY", new Vector2(0.5f, 0f), new Vector2(120, 18), new Vector2(180, 56), new Color(0.55f, 0.22f, 0.26f, 0.95f), () =>
+            {
+                trainPromptDismissed = true;
+                trainPromptPanel.SetActive(false);
+            });
+            trainPromptPanel.SetActive(false);
+
             // Bottom-left Circular Virtual Joystick using Joystick Pack Asset Sprites
             var joyGo = CreateCornerPanel(canvasGo.transform, "JoystickBG", new Vector2(0f, 0f), new Vector2(252, 36), new Vector2(195, 195), new Color(1f, 1f, 1f, 0.28f));
             joyGo.GetComponent<Image>().sprite = uiJoyBgSprite != null ? uiJoyBgSprite : circleSprite;
@@ -3088,6 +3623,9 @@ namespace ViceOpenWorld
             // Bottom-right Circular Action Buttons & Drive-By Aim/Shoot (active on foot AND in vehicles!)
             enterExitBtn = CreateRingButton(canvasGo.transform, uiFont, "DRIVE", new Vector2(1f, 0f), new Vector2(-42, 235), new Vector2(115, 115), new Color(0.08f, 0.1f, 0.16f, 0.78f), ToggleEnterExitVehicle);
             enterExitLabel = enterExitBtn.GetComponentInChildren<Text>();
+            stationToggleBtn = CreateActionButton(canvasGo.transform, uiFont, "ENTER STATION", new Vector2(0f, 1f), new Vector2(28, -172), new Vector2(215, 52), new Color(0.16f, 0.52f, 0.78f, 0.94f), ToggleEnterExitStation);
+            stationToggleLabel = stationToggleBtn.GetComponentInChildren<Text>();
+            stationToggleBtn.gameObject.SetActive(false);
             CreateRingButton(canvasGo.transform, uiFont, "SHOOT", new Vector2(1f, 0f), new Vector2(-175, 220), new Vector2(125, 125), new Color(0.75f, 0.16f, 0.16f, 0.85f), TriggerHeistOrShoot);
             var wpnBtn = CreateRingButton(canvasGo.transform, uiFont, "PISTOL", new Vector2(1f, 0f), new Vector2(-42, 368), new Vector2(115, 115), new Color(0.18f, 0.22f, 0.36f, 0.85f), CycleWeapon);
             weaponBtnLabel = wpnBtn.GetComponentInChildren<Text>();
